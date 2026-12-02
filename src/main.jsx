@@ -9,6 +9,7 @@ import {
   Bookmark,
   Braces,
   Calculator,
+  ChevronDown,
   ChevronRight,
   CircleDot,
   Download,
@@ -33,12 +34,14 @@ import {
 } from 'lucide-react'
 import gsap from 'gsap'
 import { allEntries, blenderHome, categories, notionHome, platforms } from './data'
-import { matchesEntry, ueHome } from './ueMaterials.js'
+import { matchesEntry, ueHome, ueOfficialCategoryId } from './ueMaterials.js'
 import { MaterialDetails } from './MaterialGuide.jsx'
 import BlenderShaderDetails from './BlenderShaderDetails.jsx'
 import { blenderManual } from './blenderShader.js'
 import PlatformArtwork from './PlatformArtwork.jsx'
 import SeamlessTool from './SeamlessTool.jsx'
+import BorderGlow from './BorderGlow.jsx'
+import AnimatedContent from './AnimatedContent.jsx'
 import './styles.css'
 import './material-guide.css'
 import './blender-guide.css'
@@ -54,6 +57,11 @@ const initialPlatform = () => {
   const requested = new URLSearchParams(window.location.search).get('platform')
   const platformId = requested === 'blender' ? 'blender-geometry' : requested
   return platforms.some((platform) => platform.id === platformId) ? platformId : 'all'
+}
+const initialCategory = () => {
+  const requested = new URLSearchParams(window.location.search).get('category')
+  const platform = initialPlatform()
+  return categories.find((category) => category.id === requested && (platform === 'all' || category.platform === platform))?.id || 'all'
 }
 const initialTool = () => {
   const tool = new URLSearchParams(window.location.search).get('tool')
@@ -74,14 +82,14 @@ const entryAssetExtensions = {
 }
 
 const entryImageUrl = (entry) => {
-  if (entry.kind === 'material-node' || entry.kind === 'shader-node') return null
+  if (entry.platform === 'ue' || entry.kind === 'shader-node') return null
   if (entry.images?.length) return `${assetBase}assets/${entry.images[0]}`
   const extension = entryAssetExtensions[entry.categoryId]?.[Number(entry.number) - 1] || 'webp'
   return `${assetBase}assets/knowledge/${entry.categoryId}-${entry.number}.${extension}`
 }
 
 const entryPreviewUrl = (entry) => {
-  if (entry.kind === 'material-node' || entry.kind === 'shader-node') return null
+  if (entry.platform === 'ue' || entry.kind === 'shader-node') return null
   if (entry.images?.length) return `${assetBase}assets/${entry.images[0]}`
   const extension = entryAssetExtensions[entry.categoryId]?.[Number(entry.number) - 1] || 'webp'
   const base = `${assetBase}assets/knowledge/${entry.categoryId}-${entry.number}`
@@ -1139,6 +1147,7 @@ function Sidebar({ activePlatform, activeCategory, activeTool, onPlatformChange,
 
 function DetailDrawer({ entry, onClose, onImageOpen, savedNodes, onToggleSaved, onRelated }) {
   const imageUrls = entry ? entryImageUrls(entry) : []
+  const isUeEntry = entry?.platform === 'ue'
   const drawerRef = useRef(null)
   const closeRef = useRef(onClose)
   closeRef.current = onClose
@@ -1171,7 +1180,7 @@ function DetailDrawer({ entry, onClose, onImageOpen, savedNodes, onToggleSaved, 
   return (
     <div className={`detail-layer ${entry ? 'is-open' : ''}`} aria-hidden={!entry}>
       <button className="detail-backdrop" type="button" aria-label="关闭详情" onClick={onClose} tabIndex={entry ? 0 : -1} />
-      <aside ref={drawerRef} className={`detail-drawer ${entry?.kind === 'material-node' || entry?.kind === 'shader-node' ? 'material-drawer' : ''}`} role="dialog" aria-modal="true" aria-label={entry ? `${entry.title} 详情` : '条目详情'}>
+      <aside ref={drawerRef} className={`detail-drawer ${isUeEntry || entry?.kind === 'shader-node' ? 'material-drawer' : ''}`} role="dialog" aria-modal="true" aria-label={entry ? `${entry.title} 详情` : '条目详情'}>
         {entry && (
           <>
             <header className="detail-topbar">
@@ -1195,11 +1204,11 @@ function DetailDrawer({ entry, onClose, onImageOpen, savedNodes, onToggleSaved, 
               {entry.subtitle && <div className="material-subtitle">{entry.subtitle}</div>}
               <p>{entry.note}</p>
               <div className="detail-tags">{entry.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-              {entry.kind === 'material-node' && <MaterialDetails key={entry.id} entry={entry} saved={savedNodes.includes(entry.title)} onToggleSaved={onToggleSaved} onRelated={onRelated} />}
+              {isUeEntry && <MaterialDetails key={entry.id} entry={entry} saved={savedNodes.includes(entry.title)} onToggleSaved={onToggleSaved} onRelated={onRelated} />}
               {entry.kind === 'shader-node' && <BlenderShaderDetails entry={entry} />}
             </div>
             <div className="detail-source">
-              {entry.kind === 'material-node' ? (
+              {isUeEntry ? (
                 <a href={entry.source} target="_blank" rel="noreferrer">Epic文档 <ArrowUpRight size={17} /></a>
               ) : entry.kind === 'shader-node' ? (
                 <>
@@ -1249,7 +1258,7 @@ function ImageLightbox({ image, alt, onClose }) {
 
 function App() {
   const [activePlatform, setActivePlatform] = useState(initialPlatform)
-  const [activeCategory, setActiveCategory] = useState('all')
+  const [activeCategory, setActiveCategory] = useState(initialCategory)
   const [activeTool, setActiveTool] = useState(initialTool)
   const [query, setQuery] = useState('')
   const [selectedEntry, setSelectedEntry] = useState(null)
@@ -1288,7 +1297,7 @@ function App() {
     return scopedEntries.filter((entry) => {
       const inCategory = activeCategory === 'all' || entry.categoryId === activeCategory
       const inNodeFilter = nodeFilter === 'all' || (activePlatform === 'ue'
-        ? (nodeFilter === 'common' ? entry.common : savedNodes.includes(entry.title))
+        ? (nodeFilter === 'common' ? entry.common : nodeFilter === 'saved' ? savedNodes.includes(entry.title) : entry.nodeType === nodeFilter)
         : activePlatform === 'blender-material' && entry.kind === 'shader-node' &&
           (nodeFilter === 'common' ? entry.common : entry.engine.includes(nodeFilter === 'cycles' ? 'Cycles' : 'Eevee')))
       return inCategory && inNodeFilter && matchesEntry(entry, deferredQuery)
@@ -1331,15 +1340,21 @@ function App() {
     setQuery('')
     setVisibleCount(24)
     const url = new URL(window.location.href)
+    url.searchParams.delete('category')
     if (platformId === 'all') url.searchParams.delete('platform')
     else url.searchParams.set('platform', platformId)
     window.history.replaceState(null, '', url)
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
-  const chooseCategory = (categoryId) => {
+  const chooseCategory = (categoryId, scroll = true) => {
     setActiveCategory(categoryId)
-    catalogRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
+    if (categoryId === ueOfficialCategoryId && nodeFilter !== 'saved') setNodeFilter('all')
+    const nextUrl = new URL(window.location.href)
+    if (categoryId === 'all') nextUrl.searchParams.delete('category')
+    else nextUrl.searchParams.set('category', categoryId)
+    window.history.replaceState(null, '', nextUrl)
+    if (scroll) catalogRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
   }
 
   const chooseTool = (tool) => {
@@ -1369,24 +1384,6 @@ function App() {
     }, appRef)
     return () => context.revert()
   }, [])
-
-  useLayoutEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion) return undefined
-    let observer
-    const context = gsap.context(() => {
-      const cards = gsap.utils.toArray('.entry-card')
-      if (!cards.length) return
-      gsap.set(cards, { y: 24, autoAlpha: 0 })
-      observer = new IntersectionObserver((records) => {
-        const visible = records.filter((record) => record.isIntersecting).map((record) => record.target)
-        if (visible.length) gsap.to(visible, { y: 0, autoAlpha: 1, duration: .65, stagger: .045, ease: 'power3.out', overwrite: true })
-        visible.forEach((card) => observer.unobserve(card))
-      }, { rootMargin: '60px' })
-      cards.forEach((card) => observer.observe(card))
-    }, appRef)
-    return () => { observer?.disconnect(); context.revert() }
-  }, [filteredEntries, visibleCount, activeTool])
 
   useEffect(() => {
     const art = heroArtRef.current
@@ -1449,14 +1446,27 @@ function App() {
             <p>当前显示 <strong>{filteredEntries.length}</strong> 条记录</p>
           </div>
 
-          <div className="filter-strip" role="tablist" aria-label="快速分类筛选">
+          {activePlatform !== 'ue' && <div className="filter-strip" role="tablist" aria-label="快速分类筛选">
             <button className={activeCategory === 'all' ? 'is-active' : ''} type="button" onClick={() => chooseCategory('all')}>全部</button>
             {visibleCategories.map((category) => <button className={activeCategory === category.id ? 'is-active' : ''} type="button" onClick={() => chooseCategory(category.id)} key={category.id}>{category.platform === 'ue' && activePlatform === 'all' ? 'UE · ' : ''}{category.label}</button>)}
-          </div>
+          </div>}
 
-          {activePlatform === 'ue' && <div className="material-index-tools">
-            <div className="material-filters" aria-label="节点筛选">{[['all', '全部节点'], ['common', '常用节点'], ['saved', '已收藏']].map(([id, label]) => <button type="button" key={id} onClick={() => setNodeFilter(id)} aria-pressed={nodeFilter === id} className={nodeFilter === id ? 'is-active' : ''}>{id === 'saved' && <Bookmark size={14} />}{label}</button>)}</div>
-            <p>UE · 表达式与常用材质函数</p>
+          {activePlatform === 'ue' && <div className="material-index-tools ue-catalog-controls">
+            <label className="ue-category-picker">
+              <span>分类</span>
+              <span className="ue-category-input">
+                <select value={activeCategory} onChange={(event) => chooseCategory(event.target.value, false)}>
+                  <option value="all">全部分类</option>
+                  {visibleCategories.map((category) => <option key={category.id} value={category.id}>{category.label}</option>)}
+                </select>
+                <ChevronDown size={16} aria-hidden="true" />
+              </span>
+            </label>
+            <div className="material-filters" aria-label="节点筛选">{[
+              ['all', '全部记录'],
+              ...(activeCategory === ueOfficialCategoryId ? [] : [['function', '材质函数'], ['expression', '材质表达式'], ['common', '常用节点']]),
+              ['saved', '已收藏'],
+            ].map(([id, label]) => <button type="button" key={id} onClick={() => setNodeFilter(id)} aria-pressed={nodeFilter === id} className={nodeFilter === id ? 'is-active' : ''}>{id === 'saved' && <Bookmark size={14} />}{label}</button>)}</div>
           </div>}
           {activePlatform === 'blender-material' && <div className="material-index-tools">
             <div className="material-filters" aria-label="Blender 节点筛选">{[['all', '全部'], ['common', '常用材质节点'], ['cycles', 'Cycles'], ['eevee', 'Eevee']].map(([id, label]) => <button type="button" key={id} onClick={() => setNodeFilter(id)} aria-pressed={nodeFilter === id} className={nodeFilter === id ? 'is-active' : ''}>{label}</button>)}</div>
@@ -1465,24 +1475,28 @@ function App() {
           {saveNotice && <p className="save-notice" role="status">{saveNotice}</p>}
 
           {filteredEntries.length ? (
+            <AnimatedContent asChild distance={100} direction="vertical" duration={0.8} ease="power3.out" blur={0} stagger={0.08} threshold={0.1}>
             <div className="entry-grid">
               {filteredEntries.slice(0, visibleCount).map((entry) => (
-                <button className={`entry-card tone-${entry.tone} ${entry.kind === 'material-node' || entry.kind === 'shader-node' ? 'material-entry' : ''}`} type="button" onClick={() => setSelectedEntry(entry)} key={entry.id}>
-                  <span className="entry-number">{entry.kind === 'material-node' ? `UE / ${entry.number}` : entry.kind === 'shader-node' ? `BL / ${entry.number}` : entry.number}{entry.kind === 'material-node' && savedNodes.includes(entry.title) && <Bookmark size={14} fill="currentColor" />}</span>
-                  {entry.kind !== 'material-node' && entry.kind !== 'shader-node' && <span className="entry-media"><img src={entryPreviewUrl(entry)} alt="" loading="lazy" decoding="async" fetchPriority="low" /></span>}
+                <BorderGlow key={entry.id} asChild edgeSensitivity={30} glowColor="40 80 80" borderRadius={8} glowRadius={40} glowIntensity={1} coneSpread={25} animated={false} colors={['#c084fc', '#f472b6', '#38bdf8']}>
+                <button className={`entry-card tone-${entry.tone} ${entry.platform === 'ue' || entry.kind === 'shader-node' ? 'material-entry' : ''}`} type="button" onClick={() => setSelectedEntry(entry)} key={entry.id}>
+                  <span className="entry-number">{entry.platform === 'ue' ? `UE / ${entry.number}` : entry.kind === 'shader-node' ? `BL / ${entry.number}` : entry.number}{entry.platform === 'ue' && savedNodes.includes(entry.title) && <Bookmark size={14} fill="currentColor" />}</span>
+                  {entry.platform !== 'ue' && entry.kind !== 'shader-node' && <span className="entry-media"><img src={entryPreviewUrl(entry)} alt="" loading="lazy" decoding="async" fetchPriority="low" /></span>}
                   <span className="entry-category">{entry.category}</span>
                   <h3>{entry.title}</h3>
                   {entry.subtitle && <span className="entry-chinese">{entry.subtitle}</span>}
                   <p>{entry.note}</p>
                   <span className="entry-footer"><i>{entry.tags.slice(0, 3).join(' / ')}</i><ChevronRight size={18} /></span>
                 </button>
+                </BorderGlow>
               ))}
             </div>
+            </AnimatedContent>
           ) : (
-            <div className="empty-state"><Search size={26} /><h3>{nodeFilter === 'saved' ? '当前范围内暂无收藏' : '没有找到对应记录'}</h3><p>{nodeFilter === 'saved' ? '打开节点详情即可收藏，也可以放宽分类或搜索条件。' : '尝试使用工具名称、中文释义或用途关键词，例如 lerp、菲涅尔、溶解。'}</p><button type="button" onClick={() => { setQuery(''); setActiveCategory('all'); setNodeFilter('all') }}>重置筛选</button></div>
+            <div className="empty-state"><Search size={26} /><h3>{nodeFilter === 'saved' ? '当前范围内暂无收藏' : '没有找到对应记录'}</h3><p>{nodeFilter === 'saved' ? '打开详情即可收藏，也可以放宽分类或搜索条件。' : '尝试使用工具名称、中文释义或用途关键词，例如 lerp、菲涅尔、溶解。'}</p><button type="button" onClick={() => { setQuery(''); chooseCategory('all', false); setNodeFilter('all') }}>重置筛选</button></div>
           )}
           {filteredEntries.length > visibleCount && <div className="catalog-more"><span>已显示 {Math.min(visibleCount, filteredEntries.length)} / {filteredEntries.length} 条</span><button type="button" onClick={() => setVisibleCount((count) => count + 24)}>加载更多记录 <ChevronRight size={16} /></button></div>}
-          {activePlatform === 'ue' && <p className="material-coverage">整理自 UE 材质节点速查，收录 160 个条目、12 个分类。包含常用参数、纹理表达式与材质函数补充；不涵盖全部插件或 Substrate 节点。每个条目均附对应官方来源。</p>}
+          {activePlatform === 'ue' && <p className="material-coverage">收录 {scopedEntries.filter((entry) => entry.kind === 'material-node').length} 条节点笔记和 {scopedEntries.filter((entry) => entry.kind === 'material-reference').length} 条 Epic 分类文档导读。节点可用英文名、中文名或制作关键词检索，每条记录均附官方来源。</p>}
           {activePlatform === 'blender-geometry' && <p className="material-coverage">包含 16 条几何节点制作笔记、2 个分类，保留原始案例图与 Notion 来源。</p>}
           {activePlatform === 'blender-material' && <p className="material-coverage">包含 112 条材质节点速查、12 个分类。内容根据 Blender 官方手册整理，改写文字遵循 CC BY-SA 4.0；各条目附原文链接。</p>}
         </section>

@@ -16,6 +16,12 @@
 .catalog-platforms button:hover { color: var(--paper-light); border-color: var(--teal-light); }
 .material-index-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin: -8px 0 28px; }
 .material-index-tools p { color: var(--muted); font-size: 12px; }
+.ue-catalog-controls { justify-content: flex-start; gap: 12px 24px; margin: 26px 0 24px; }
+.ue-category-picker { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; color: var(--muted); font-size: 13px; }
+.ue-category-input { position: relative; min-width: 0; }
+.ue-category-input select { appearance: none; color-scheme: dark; inline-size: min(13rem, 56vw); min-height: 38px; padding: 7px 34px 7px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--deep); color: var(--paper-light); font: inherit; cursor: pointer; }
+.ue-category-input select:hover, .ue-category-input select:focus-visible { border-color: var(--gold-light); }
+.ue-category-input svg { position: absolute; top: 50%; right: 11px; transform: translateY(-50%); color: var(--teal-light); pointer-events: none; }
 .material-filters { display: flex; gap: 6px; flex-wrap: wrap; }
 .material-filters button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; color: var(--muted); font-size: 13px; border: 1px solid transparent; border-radius: 5px; }
 .material-filters button.is-active { color: var(--gold-light); background: rgba(201,165,108,.1); border-color: rgba(201,165,108,.3); }
@@ -24,6 +30,7 @@
 .material-entry .entry-number { display: flex; justify-content: space-between; align-items: center; }
 .material-entry .entry-category { margin-top: 24px; font-size: 12px; line-height: 1.5; }
 .material-entry h3 { align-self: center; margin-top: 14px; font: 600 clamp(20px, 1.6vw, 26px)/1.35 'Manrope', sans-serif; letter-spacing: -.02em; }
+.material-entry h3, .material-drawer .detail-copy h2 { overflow-wrap: anywhere; }
 .entry-chinese { display: block; margin-top: 10px; color: var(--tone); font-size: 16px; line-height: 1.65; }
 .material-entry p { margin-top: 18px; font-size: 14px; line-height: 1.85; }
 .material-entry .entry-footer { gap: 12px; }
@@ -53,6 +60,10 @@
 .material-detail-section h3 { display: flex; align-items: center; gap: 9px; color: var(--paper); font-size: 15px; font-weight: 500; }
 .material-detail-section h3 svg { color: var(--teal-light); }
 .material-detail-section p { margin-top: 13px; font-size: 14px; line-height: 1.9; }
+.material-pin-list { display: grid; gap: 10px; margin: 16px 0 0; }
+.material-pin-list > div { padding: 11px 14px; border: 1px solid var(--line); border-radius: 5px; }
+.material-pin-list dt { color: var(--teal-light); font: 600 13px/1.55 'Manrope', sans-serif; overflow-wrap: anywhere; }
+.material-pin-list dd { margin: 4px 0 0; color: var(--paper); font-size: 13px; line-height: 1.7; }
 .material-caution { padding: 20px; border: 1px solid rgba(201,165,108,.23); border-radius: 7px; background: rgba(201,165,108,.045); }
 .material-caution h3 svg { color: var(--gold); }
 .material-related { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -81,4 +92,7 @@
   .catalog-platforms button { padding: 10px 11px; font-size: 12px; }
   .catalog-heading { flex-wrap: wrap; gap: 20px; }
   .catalog-heading h2 { line-height: 1.4; }
+  .catalog-heading:has(+ .ue-catalog-controls) h2 { font-size: clamp(28px, 8.6vw, 36px); text-wrap: balance; }
+  .ue-catalog-controls .material-filters { gap: 4px; }
+  .ue-catalog-controls .material-filters button { padding-inline: 7px; font-size: 12px; }
 }

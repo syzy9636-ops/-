@@ -1,0 +1,46 @@
+@property --border-glow-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+.border-glow {
+  position: relative;
+  isolation: isolate;
+  --border-glow-opacity: 0;
+  --border-glow-x: 50%;
+  --border-glow-y: 50%;
+}
+.border-glow::after {
+  content: '';
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  background:
+    radial-gradient(calc(var(--border-glow-radius) * 2) circle at var(--border-glow-x) var(--border-glow-y), var(--border-glow-color-2), transparent 72%),
+    conic-gradient(from calc(var(--border-glow-angle) - var(--border-glow-spread) / 2), transparent 0deg, var(--border-glow-color-1) calc(var(--border-glow-spread) * .2), var(--border-glow-color-2) calc(var(--border-glow-spread) * .5), var(--border-glow-color-3) calc(var(--border-glow-spread) * .8), transparent var(--border-glow-spread), transparent 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: var(--border-glow-opacity);
+  filter: drop-shadow(0 0 3px var(--border-glow-color));
+  transition: opacity .18s ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .entry-card.border-glow:hover {
+    box-shadow: 0 18px 45px rgba(0,0,0,.2), 0 0 var(--border-glow-radius) color-mix(in srgb, var(--border-glow-color) calc(var(--border-glow-opacity) * 26%), transparent);
+  }
+  .border-glow:focus-visible::after { opacity: .7; }
+  .border-glow-animated::after { animation: border-glow-orbit 8s linear infinite; }
+}
+@keyframes border-glow-orbit {
+  from { --border-glow-angle: 0deg; }
+  to { --border-glow-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .border-glow::after { display: none; animation: none; transition: none; }
+  .entry-card.border-glow:hover { box-shadow: 0 18px 45px rgba(0,0,0,.2); }
+}

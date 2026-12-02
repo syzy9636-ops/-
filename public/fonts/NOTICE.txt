@@ -1,0 +1,7 @@
+VFX archive webfont subsets
+
+Display: derived from Smiley Sans v2.0.1, Copyright 2022-2024 atelierAnchor; SIL OFL 1.1.
+Technical Latin: derived from Rajdhani, Copyright 2014 Indian Type Foundry; SIL OFL 1.1.
+Reading: derived from Source Han Sans CN v1.000, Copyright 2014 Adobe Systems Incorporated; Apache License 2.0, as embedded in these original files.
+
+The modified subsets use the new primary names VFX Display, VFX Index, and VFX Reading. Original copyright and license metadata are retained. Only glyph subsetting, WOFF2 encoding, and derivative naming were performed.

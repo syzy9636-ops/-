@@ -1,12 +1,18 @@
 # 王恩涛｜视效知识库
 
-基于 React + Vite 的 AE、Blender 与 Unreal Engine 视效制作知识库。当前包含 378 条记录、32 个分类（AE 90 条、Blender 几何节点 16 条、Blender 材质节点 112 条、UE 160 条），支持检索、平台与分类筛选、多图案例详情和原图放大，并附带 RGBA 通道工作台。Blender 几何节点与材质节点提供独立的平台入口、分类和搜索范围。
+基于 React + Vite 的 AE、Blender 与 Unreal Engine 视效制作知识库。当前包含 484 条记录、37 个分类（AE 90 条、Blender 几何节点 16 条、Blender 材质节点 112 条、UE 266 条），支持检索、平台与分类筛选、多图案例详情和原图放大，并附带 RGBA 通道和四方连续贴图工作台。Blender 几何节点与材质节点提供独立的平台入口、分类和搜索范围。
 
 `public/assets/knowledge` 与 `public/assets/blender` 保存了从原始 Notion 页面整理的案例图，网站部署后不依赖 Notion 的临时图片地址。Blender 内容包含原有的几何节点笔记，以及 12 类、112 条着色器节点速查。着色器说明整理自 [Blender 官方手册](https://docs.blender.org/manual/en/5.1/render/shader_nodes/index.html)，原文及改写内容遵循 [CC BY-SA 4.0](https://docs.blender.org/manual/en/5.1/about/license.html)。
 
-UE 材质节点从本地 `UE56-Material-Guide` 整理，完整保留 12 类节点的英文名、中文释义、用途、例子、注意事项和逐条官方文档来源；包含 17 个轻量原理示意。提供常用节点、收藏、复制英文名和关联节点跳转。收藏保存在当前浏览器中。中文名称为易懂释义，不代表官方本地化名称，收录范围不包含全部插件、Substrate 或所有材质函数。
+UE 栏目包含 234 条节点笔记和 32 篇 Epic 分类文档导读，使用下拉选择器切换分类。节点笔记提供中文释义、接线例子、注意事项、官方来源和关联节点，部分节点配有引脚说明；19 个节点配有轻量原理示意。收藏保存在当前浏览器中。
 
-UE 内容位于 `src/data/ue-material-guide.json`，无需源指南目录即可独立运行和部署。更新原指南后可在项目目录运行 `node scripts/import-ue-materials.mjs "源指南文件夹路径"` 再重新构建。
+原有 UE 速查数据位于 `src/data/ue-material-guide.json`，新增节点笔记和官方文档导读分别位于 `src/ueOfficialNodeNotes.js` 与 `src/ueOfficialReferences.js`。更新原指南后可在项目目录运行 `node scripts/import-ue-materials.mjs "源指南文件夹路径"` 再重新构建。
+
+## 当前界面
+
+已按用户要求恢复最初接手的深绿、米白、金色原版布局与字体，保留随后明确认可的 BorderGlow 边缘光辉和 AnimatedContent 滚动入场。当前入口与五个原始样式文件来自改版前备份，基础 styles.css 与最初备份一致。之后的 Hallmark、工作台和字体试验不再导入当前页面。
+
+知识数据、原图、来源和贴图工具保留。改版前的当前源码与说明已备份到外部归档目录。
 
 ## 本地运行
 
@@ -23,7 +29,9 @@ pnpm dev
 pnpm build
 ```
 
-仓库包含 GitHub Pages 工作流。将 Pages 的发布来源设为 GitHub Actions，推送到 `main` 分支后即可自动部署。
+在 Windows 上，构建后双击 `preview-ue.cmd`，打开 [本地 UE 预览](http://127.0.0.1:5196/knowledge-preview/?platform=ue#catalog)。
+
+使用 GitHub 替换包时，将解压内容覆盖到网站仓库根目录，再提交并推送到 `main`。仓库的 Pages 发布来源设为 GitHub Actions，工作流会构建并部署站点。
 
 扩展工具在同一个工作台内提供“合并 / 拆分”切换：
 

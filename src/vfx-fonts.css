@@ -1,0 +1,7 @@
+@font-face { font-family: 'VFX Reading'; src: url('/fonts/vfx-reading-regular.woff2') format('woff2'); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family: 'VFX Reading'; src: url('/fonts/vfx-reading-medium.woff2') format('woff2'); font-style:normal; font-weight:500 600; font-display:swap; }
+@font-face { font-family: 'VFX Reading'; src: url('/fonts/vfx-reading-bold.woff2') format('woff2'); font-style:normal; font-weight:700 800; font-display:swap; }
+@font-face { font-family: 'VFX Heading'; src: url('/fonts/vfx-heading-heavy.woff2') format('woff2'); font-style:normal; font-weight:900; font-display:swap; }
+@font-face { font-family: 'VFX Index'; src: url('/fonts/vfx-index-500.woff2') format('woff2'); font-style:normal; font-weight:400 500; font-display:swap; }
+@font-face { font-family: 'VFX Index'; src: url('/fonts/vfx-index-600.woff2') format('woff2'); font-style:normal; font-weight:600; font-display:swap; }
+@font-face { font-family: 'VFX Index'; src: url('/fonts/vfx-index-700.woff2') format('woff2'); font-style:normal; font-weight:700 900; font-display:swap; }

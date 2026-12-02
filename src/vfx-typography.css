@@ -1,0 +1,154 @@
+/* Self-hosted typography: drawn Chinese display, condensed technical Latin, quiet reading text. */
+@font-face {
+  font-family: 'VFX Display';
+  src: url('/fonts/vfx-display.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'VFX Reading';
+  src: url('/fonts/vfx-reading-regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'VFX Reading';
+  src: url('/fonts/vfx-reading-medium.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'VFX Index';
+  src: url('/fonts/vfx-index-500.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'VFX Index';
+  src: url('/fonts/vfx-index-600.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'VFX Index';
+  src: url('/fonts/vfx-index-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+}
+:root {
+  --vfx-font-display: 'VFX Reading', 'Microsoft YaHei', sans-serif;
+  --vfx-font-reading: 'VFX Reading', 'Microsoft YaHei', sans-serif;
+  --vfx-font-technical: 'VFX Index', 'VFX Reading', sans-serif;
+}
+.archive-theme.knowledge-app,
+.archive-theme .vfx-composition {
+  --font-body: var(--vfx-font-reading);
+  --font-display: var(--vfx-font-display);
+  --aw-font-ui: var(--vfx-font-reading);
+  --aw-font-display: var(--vfx-font-display);
+  font-family: var(--vfx-font-reading);
+  font-weight: 400;
+  font-synthesis: none;
+}
+.archive-theme .vfx-composition :where(button,input,select,summary,kbd) { font-family: var(--vfx-font-reading); font-synthesis: none; }
+.archive-theme .vfx-composition .vfx-showcase { font-family: var(--vfx-font-reading); }
+.archive-theme .vfx-composition .vfx-showcase .vfx-showcase__title.aw-kinetic-title {
+  font-family: var(--vfx-font-display);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(80px, 7.2vw, 96px);
+  line-height: .98;
+  letter-spacing: -.015em;
+  text-shadow: none;
+  padding-right: 18px;
+}
+.archive-theme .vfx-composition .vfx-showcase__title-line { gap: 0; }
+.archive-theme .vfx-composition .vfx-showcase__title-line + .vfx-showcase__title-line { margin-top: 4px; }
+.archive-theme .vfx-composition .vfx-showcase__title-line small { font-family: var(--vfx-font-technical); font-size: .62em; font-weight: 500; margin-left: 14px; }
+.archive-theme .vfx-composition .vfx-showcase__title-line > i { display: none; }
+.archive-theme .vfx-composition .vfx-showcase__copy { top: 66px; bottom: auto; width: min(600px, 56%); }
+.archive-theme .vfx-composition .vfx-showcase__description { margin-top: 12px; margin-bottom: 16px; font-family: var(--vfx-font-reading); font-size: 14px; font-weight: 400; letter-spacing: .015em; }
+.archive-theme .vfx-composition .vfx-showcase__ghost {
+  top: -36px;
+  right: 26px;
+  font-family: var(--vfx-font-technical);
+  font-size: clamp(210px, 23vw, 330px);
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: -.065em;
+  line-height: .86;
+}
+.archive-theme .vfx-composition .vfx-showcase__eyebrow { font-family: var(--vfx-font-technical); font-size: 13px; font-weight: 600; letter-spacing: .14em; }
+.archive-theme .vfx-composition .vfx-showcase__counts strong { font-family: var(--vfx-font-technical); font-size: 40px; font-weight: 600; letter-spacing: -.035em; }
+.archive-theme .vfx-composition .vfx-showcase__counts small { font-family: var(--vfx-font-reading); font-size: 11px; }
+.archive-theme .vfx-composition .vfx-showcase__scene-number { font-family: var(--vfx-font-technical); font-size: 15px; font-weight: 600; letter-spacing: .06em; }
+.archive-theme .vfx-composition .vfx-showcase__scene-info strong { font-family: var(--vfx-font-technical); font-size: 18px; font-weight: 600; line-height: 1; }
+.archive-theme .vfx-composition .vfx-showcase__scene-info > span { font-family: var(--vfx-font-reading); font-size: 11px; letter-spacing: normal; }
+.archive-theme .vfx-composition .vfx-showcase__scene > span { font-family: var(--vfx-font-technical); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+.archive-theme .vfx-composition .vfx-showcase__actions button { font-family: var(--vfx-font-reading); font-weight: 500; }
+.archive-theme .vfx-composition .aw-brand-mark { font-family: var(--vfx-font-technical); font-size: 46px; font-weight: 700; letter-spacing: -.08em; }
+.archive-theme .vfx-composition .aw-brand-mark > span { font-family: var(--vfx-font-technical); font-size: 42px; font-weight: 500; }
+.archive-theme .vfx-composition .aw-brand strong { font-family: var(--vfx-font-display); font-size: 20px; font-weight: 400; line-height: 1.1; letter-spacing: .03em; }
+.archive-theme .vfx-composition .aw-brand small { font-family: var(--vfx-font-reading); font-size: 11px; font-weight: 400; letter-spacing: .03em; }
+.archive-theme .vfx-composition .aw-search input { font-family: var(--vfx-font-reading); font-weight: 400; }
+.archive-theme .vfx-composition .aw-search kbd { font-family: var(--vfx-font-technical); font-size: 13px; font-weight: 500; }
+.archive-theme .vfx-platform-bar .aw-platform strong { font-family: var(--vfx-font-technical); font-size: 19px; font-weight: 600; line-height: 1.15; }
+.archive-theme .vfx-platform-bar .aw-platform small { font-family: var(--vfx-font-reading); font-size: 11px; font-weight: 400; }
+.archive-theme .vfx-platform-bar .aw-platform-code { font-family: var(--vfx-font-technical); font-size: 14px; font-weight: 500; }
+.archive-theme .vfx-platform-bar .aw-platform-count { font-family: var(--vfx-font-technical); font-size: 18px; font-weight: 500; }
+.archive-theme .vfx-composition .vfx-tool-deck-title h2,
+.archive-theme .vfx-composition .vfx-tool-link strong { font-family: var(--vfx-font-display); font-weight: 400; font-size: 23px; line-height: 1.2; }
+.archive-theme .vfx-composition .vfx-channel-mark i { font-family: var(--vfx-font-technical); font-size: 20px; font-weight: 500; }
+.archive-theme .vfx-composition .vfx-index-heading h2 { font-family: var(--vfx-font-display); font-size: 27px; font-weight: 400; line-height: 1.2; }
+.archive-theme .vfx-composition .vfx-sidebar-colophon strong { font-family: var(--vfx-font-technical); font-size: 64px; font-weight: 500; letter-spacing: -.045em; }
+.archive-theme .vfx-composition .aw-result-heading :is(h1,h2) { font-family: var(--vfx-font-technical); font-size: 39px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.archive-theme .vfx-composition .aw-result-count strong { font-family: var(--vfx-font-technical); font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+.archive-theme .vfx-composition .aw-category { font-family: var(--vfx-font-reading); font-weight: 400; }
+.archive-theme .vfx-composition .aw-category b { font-family: var(--vfx-font-technical); font-size: 16px; font-weight: 500; }
+.archive-theme .vfx-composition .aw-record-platform { font-family: var(--vfx-font-technical); font-size: 14px; font-weight: 500; letter-spacing: .01em; }
+.archive-theme .vfx-composition .aw-record-number { font-family: var(--vfx-font-technical); font-size: 18px; font-weight: 500; line-height: 1; }
+.archive-theme .vfx-composition .aw-records:not(.is-list) .aw-record h3,
+.archive-theme .vfx-composition .aw-records.is-list .aw-record h3 { font-family: var(--vfx-font-technical); font-size: 29px; font-weight: 600; line-height: 1.15; letter-spacing: -.015em; }
+.archive-theme .vfx-composition .aw-records.is-editorial:not(.is-list) .aw-record:first-child h3 { font-family: var(--vfx-font-technical); font-size: 40px; font-weight: 600; }
+.archive-theme .vfx-composition .aw-record p { font-family: var(--vfx-font-reading); font-size: 16px; line-height: 1.8; font-weight: 400; }
+.archive-theme .vfx-composition .aw-record-subtitle { font-family: var(--vfx-font-reading); font-size: 16px; font-weight: 500; line-height: 1.65; }
+.archive-theme :is(.detail-copy h2,.material-drawer .detail-copy h2) { font-family: var(--vfx-font-technical); font-size: 38px; font-weight: 600; font-stretch: normal; line-height: 1.15; letter-spacing: -.015em; }
+.archive-theme .detail-copy p,
+.archive-theme .material-drawer .detail-copy > p,
+.archive-theme .material-detail-section p { font-family: var(--vfx-font-reading); font-size: 17px; font-weight: 400; line-height: 1.85; }
+.archive-theme .material-subtitle { font-family: var(--vfx-font-reading); font-weight: 500; }
+.archive-theme .detail-index { font-family: var(--vfx-font-technical); font-size: 18px; }
+@media (max-width:1240px) {
+  .archive-theme .vfx-platform-bar .aw-platform strong { font-size: 17px; }
+  .archive-theme .vfx-platform-bar .aw-platform-count { font-size: 16px; }
+  .archive-theme .vfx-composition .vfx-tool-link strong { font-size: 21px; }
+}
+@media (max-width:820px) {
+  .archive-theme .vfx-composition .vfx-showcase .vfx-showcase__title.aw-kinetic-title { font-size: 90px; }
+  .archive-theme .vfx-composition .vfx-showcase__copy { width: 65%; }
+  .archive-theme .vfx-composition .vfx-showcase__description { font-size: 13px; }
+}
+@media (max-width:600px) {
+  .archive-theme .vfx-composition .aw-brand-mark { font-size: 37px; }
+  .archive-theme .vfx-composition .aw-brand-mark > span { font-size: 35px; }
+  .archive-theme .vfx-composition .aw-brand strong { font-size: 17px; }
+  .archive-theme .vfx-composition .aw-brand small { font-size: 10px; }
+  .archive-theme .vfx-composition .vfx-showcase .vfx-showcase__title.aw-kinetic-title { font-size: 63px; line-height: .94; }
+  .archive-theme .vfx-composition .vfx-showcase__copy { top: 60px; width: auto; bottom: auto; }
+  .archive-theme .vfx-composition .vfx-showcase__description { margin-top: 13px; margin-bottom: 14px; max-width: 26ch; font-size: 12px; }
+  .archive-theme .vfx-composition .vfx-showcase__eyebrow { top: 19px; font-size: 10px; letter-spacing: .12em; }
+  .archive-theme .vfx-composition .vfx-showcase__ghost { top: -15px; right: 0; font-size: 195px; }
+  .archive-theme .vfx-composition .vfx-showcase__scene > span { font-size: 13px; }
+  .archive-theme .vfx-composition .vfx-tool-link strong { font-size: 19px; }
+  .archive-theme .vfx-composition .vfx-tool-deck-title h2 { font-size: 21px; }
+  .archive-theme .vfx-composition .aw-result-heading :is(h1,h2) { font-size: 31px; }
+  .archive-theme .vfx-composition .aw-records:not(.is-list) .aw-record h3,
+  .archive-theme .vfx-composition .aw-records.is-list .aw-record h3 { font-size: 27px; }
+  .archive-theme .vfx-composition .aw-records.is-editorial:not(.is-list) .aw-record:first-child h3 { font-size: 36px; }
+}

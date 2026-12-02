@@ -1,4 +1,4 @@
-export const diagramNames = new Set(['Multiply', 'Add', 'LinearInterpolate', 'OneMinus', 'Step', 'SmoothStep', 'Power', 'Frac', 'Fresnel', 'TextureCoordinate', 'WorldAlignedTexture', 'Constant3Vector', 'VectorParameter', 'Panner', 'Time', 'Sine', 'Cosine'])
+export const diagramNames = new Set(['Multiply', 'Add', 'LinearInterpolate', 'OneMinus', 'Step', 'SmoothStep', 'Power', 'Frac', 'Fresnel', 'TextureCoordinate', 'WorldAlignedTexture', 'Constant3Vector', 'VectorParameter', 'Panner', 'Time', 'Sine', 'Cosine', 'RadialGradientExponential', 'DiamondGradient'])
 
 // Draw once when a detail opens. No render loop or additional image downloads.
 export function drawMaterialDiagram(canvas, name) {
@@ -33,6 +33,27 @@ export function drawMaterialDiagram(canvas, name) {
     leftLabel = name === 'Panner' ? '原始 UV' : '低重复次数'
     rightLabel = name === 'Panner' ? '平移后' : '高重复次数'
     caption = name === 'Panner' ? 'UV 平移：图案移动，重复密度保持不变' : '坐标比例决定图案重复密度（平面示意）'
+  } else if (name === 'RadialGradientExponential' || name === 'DiamondGradient') {
+    const diamond = name === 'DiamondGradient'
+    const drawMask = (centerX, radius, exponent) => {
+      const centerY = 133
+      ctx.fillStyle = '#000'; ctx.fillRect(centerX - 120, 58, 240, 150)
+      for (let distance = radius; distance > 0; distance--) {
+        ctx.fillStyle = gray(1 - (distance / radius) ** exponent)
+        ctx.beginPath()
+        if (diamond) {
+          ctx.moveTo(centerX, centerY - distance); ctx.lineTo(centerX + distance, centerY)
+          ctx.lineTo(centerX, centerY + distance); ctx.lineTo(centerX - distance, centerY)
+          ctx.closePath()
+        } else ctx.arc(centerX, centerY, distance, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+    drawMask(150, 54, 1.3)
+    drawMask(450, 69, 5)
+    leftLabel = '较小范围 · 柔和'
+    rightLabel = '较大范围 · 较硬'
+    caption = diamond ? '比较菱形遮罩的范围与亮暗过渡' : 'Radius 改变遮罩范围，Density 改变边缘过渡'
   } else if (name === 'Fresnel') {
     ctx.fillStyle = '#78a7a0'; ctx.beginPath(); ctx.arc(150, 133, 74, 0, Math.PI * 2); ctx.fill()
     for (let r = 74; r > 0; r--) { ctx.fillStyle = gray((r / 74) ** 5); ctx.beginPath(); ctx.arc(450, 133, r, 0, Math.PI * 2); ctx.fill() }

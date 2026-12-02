@@ -1,0 +1,118 @@
+{
+  "fonts": [
+    {
+      "file": "vfx-heading-heavy.woff2",
+      "family": "VFX Heading",
+      "weight": 900,
+      "bytes": 36540,
+      "glyphs": 105,
+      "source": "C:\\Windows\\Fonts\\SourceHanSansCN-Heavy.otf",
+      "original": {
+        "family": "Source Han Sans CN Heavy",
+        "version": "Version 1.000;PS 1;hotconv 1.0.78;makeotf.lib2.5.61930",
+        "copyright": "Copyright © 2014 Adobe Systems Incorporated. All Rights Reserved.",
+        "license": "Copyright © 2014 Adobe Systems Incorporated\r\nLicensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.html\r\nUnless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.\r\n"
+      }
+    },
+    {
+      "file": "vfx-reading-bold.woff2",
+      "family": "VFX Reading",
+      "weight": 700,
+      "bytes": 237824,
+      "glyphs": 1155,
+      "source": "C:\\Windows\\Fonts\\SourceHanSansCN-Bold.otf",
+      "original": {
+        "family": "Source Han Sans CN Bold",
+        "version": "Version 1.000;PS 1;hotconv 1.0.78;makeotf.lib2.5.61930",
+        "copyright": "Copyright © 2014 Adobe Systems Incorporated. All Rights Reserved.",
+        "license": "Copyright © 2014 Adobe Systems Incorporated\r\nLicensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.html\r\nUnless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.\r\n"
+      }
+    },
+    {
+      "file": "vfx-display.woff2",
+      "family": "VFX Display",
+      "weight": 400,
+      "bytes": 144544,
+      "glyphs": 1154,
+      "source": "H:\\HuanCun\\AI\\AI_Study\\vfx-font-sources\\smiley-sans\\SmileySans-Oblique.ttf",
+      "original": {
+        "family": "Smiley Sans Oblique",
+        "version": "Version 2.0.1",
+        "copyright": "Copyright © 2022–2024 atelierAnchor. All rights reserved.",
+        "license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+      }
+    },
+    {
+      "file": "vfx-reading-regular.woff2",
+      "family": "VFX Reading",
+      "weight": 400,
+      "bytes": 232692,
+      "glyphs": 1155,
+      "source": "C:\\Windows\\Fonts\\SourceHanSansCN-Regular.otf",
+      "original": {
+        "family": "Source Han Sans CN Regular",
+        "version": "Version 1.000;PS 1;hotconv 1.0.78;makeotf.lib2.5.61930",
+        "copyright": "Copyright © 2014 Adobe Systems Incorporated. All Rights Reserved.",
+        "license": "Copyright © 2014 Adobe Systems Incorporated\r\nLicensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.html\r\nUnless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.\r\n"
+      }
+    },
+    {
+      "file": "vfx-reading-medium.woff2",
+      "family": "VFX Reading",
+      "weight": 500,
+      "bytes": 233344,
+      "glyphs": 1155,
+      "source": "C:\\Windows\\Fonts\\SourceHanSansCN-Medium.otf",
+      "original": {
+        "family": "Source Han Sans CN Medium",
+        "version": "Version 1.000;PS 1;hotconv 1.0.78;makeotf.lib2.5.61930",
+        "copyright": "Copyright © 2014 Adobe Systems Incorporated. All Rights Reserved.",
+        "license": "Copyright © 2014 Adobe Systems Incorporated\r\nLicensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.html\r\nUnless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.\r\n"
+      }
+    },
+    {
+      "file": "vfx-index-500.woff2",
+      "family": "VFX Index",
+      "weight": 500,
+      "bytes": 9272,
+      "glyphs": 106,
+      "source": "H:\\HuanCun\\AI\\AI_Study\\vfx-font-sources\\Rajdhani-Medium.ttf",
+      "original": {
+        "family": "Rajdhani Medium",
+        "version": "Version 1.201;PS 1.0;hotconv 1.0.78;makeotf.lib2.5.61930; ttfautohint (v1.1) -l 7 -r 28 -G 50 -x 13 -D latn -f deva -w G",
+        "copyright": "Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)",
+        "license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+      }
+    },
+    {
+      "file": "vfx-index-600.woff2",
+      "family": "VFX Index",
+      "weight": 600,
+      "bytes": 9576,
+      "glyphs": 106,
+      "source": "H:\\HuanCun\\AI\\AI_Study\\vfx-font-sources\\Rajdhani-SemiBold.ttf",
+      "original": {
+        "family": "Rajdhani SemiBold",
+        "version": "Version 1.201;PS 1.0;hotconv 1.0.78;makeotf.lib2.5.61930; ttfautohint (v1.1) -l 7 -r 28 -G 50 -x 13 -D latn -f deva -w G",
+        "copyright": "Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)",
+        "license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+      }
+    },
+    {
+      "file": "vfx-index-700.woff2",
+      "family": "VFX Index",
+      "weight": 700,
+      "bytes": 9608,
+      "glyphs": 106,
+      "source": "H:\\HuanCun\\AI\\AI_Study\\vfx-font-sources\\Rajdhani-Bold.ttf",
+      "original": {
+        "family": "Rajdhani",
+        "version": "Version 1.201;PS 1.0;hotconv 1.0.78;makeotf.lib2.5.61930; ttfautohint (v1.1) -l 7 -r 28 -G 50 -x 13 -D latn -f deva -w G",
+        "copyright": "Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)",
+        "license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+      }
+    }
+  ],
+  "totalBytes": 913400,
+  "requestedCharacters": 1155
+}
