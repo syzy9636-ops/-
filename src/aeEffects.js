@@ -1,4 +1,5 @@
 import index from '../AE2024-Official-Effects-Index.json' with { type: 'json' }
+import { aeEffectBasics } from './aeEffectBasics.js'
 import { aeEffectNotes } from './aeEffectNotes.js'
 
 export const aeNativeCategoryId = 'builtin'
@@ -26,7 +27,10 @@ const preferredOrder = new Map(preferredEffects.map((name, i) => [name, i]))
 
 const entries = index.categories.flatMap((group) => group.effects.map((effect) => {
   const [assetNumber, extension, caseNote, caseAliases] = existingCases[effect.english] || []
+  const basics = aeEffectBasics.get(effect.english)
   const note = aeEffectNotes[effect.english]
+  const description = note?.note || basics?.note || caseNote || ''
+  const guide = note?.guide || group.guide
   const legacy = group.id === 'obsolete'
   const hasCase = Boolean(assetNumber || note?.example)
   const assetPath = assetNumber ? `knowledge/builtin-${assetNumber}.${extension}` : null
@@ -35,8 +39,9 @@ const entries = index.categories.flatMap((group) => group.effects.map((effect) =
     kind: 'ae-effect',
     title: effect.english,
     subtitle: effect.chinese === effect.english ? '' : effect.chinese,
-    note: note?.note || caseNote || '',
-    caseNote: note ? caseNote : undefined,
+    note: description,
+    caseNote: caseNote && caseNote !== description ? caseNote : undefined,
+    usage: note?.example ? undefined : basics?.usage,
     aliases: [group.chinese, group.english, effect.archivedEnglish, note?.aliases, caseAliases].filter(Boolean).join(' '),
     example: note?.example,
     caution: note?.caution,
@@ -44,8 +49,8 @@ const entries = index.categories.flatMap((group) => group.effects.map((effect) =
     related: (note?.related || []).filter((name) => effectNames.has(name)),
     effectGroup: group.id,
     effectGroupLabel: group.chinese,
-    effectGroupGuide: group.guide,
-    source: effect.reference || group.guide,
+    effectGroupGuide: guide,
+    source: effect.reference || guide,
     caseSource: assetNumber ? aeCaseNotesSource : undefined,
     hasCase,
     legacy,

@@ -13,7 +13,7 @@
       "adobeLastModified": "2023-12-28"
     },
     "versionReference": "https://helpx.adobe.com/after-effects/desktop/get-started/technical-requirements/2024.html",
-    "cycoreReference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+    "cycoreReference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
   },
   "researchNotes": [
     {
@@ -152,22 +152,22 @@
         {
           "english": "CC Cross Blur",
           "chinese": "CC 交叉模糊",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Radial Blur",
           "chinese": "CC 径向模糊",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Radial Fast Blur",
           "chinese": "CC 径向快速模糊",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Vector Blur",
           "chinese": "CC 矢量模糊",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "Channel Blur",
@@ -244,7 +244,7 @@
         {
           "english": "CC Composite",
           "chinese": "CC 合成",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "Channel Combiner",
@@ -333,22 +333,22 @@
         {
           "english": "CC Color Neutralizer",
           "chinese": "CC 颜色中和剂",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Color Offset",
           "chinese": "CC 色彩偏移",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Kernel",
           "chinese": "CC 内核",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Toner",
           "chinese": "CC 调色器",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "Change Color",
@@ -471,72 +471,72 @@
         {
           "english": "CC Bend It",
           "chinese": "CC 区域弯曲",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Bender",
           "chinese": "CC 变调器",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Blobbylize",
           "chinese": "CC 融化",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Flo Motion",
           "chinese": "CC 折叠运动",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Griddler",
           "chinese": "CC 网格变形",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Lens",
           "chinese": "CC 镜头",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Page Turn",
           "chinese": "CC 翻页",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Power Pin",
           "chinese": "CC 四角扯动",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Ripple Pulse",
           "chinese": "CC 波纹脉冲",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Slant",
           "chinese": "CC 倾斜",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Smear",
           "chinese": "CC 旋涡条纹",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Split",
           "chinese": "CC 拆分",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Split 2",
           "chinese": "CC 拆分 2",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Tiler",
           "chinese": "CC 拼贴",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "Corner Pin",
@@ -697,27 +697,27 @@
         {
           "english": "CC Glue Gun",
           "chinese": "CC 胶水喷枪",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Light Burst 2.5",
           "chinese": "CC 光线缩放 2.5",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Light Rays",
           "chinese": "CC 光束",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Light Sweep",
           "chinese": "CC 光线扫描",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Threads",
           "chinese": "CC 线状穿梭",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "Cell Pattern",
@@ -858,7 +858,7 @@
         {
           "english": "CC Simple Wire Removal",
           "chinese": "CC 简单去除钢丝",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "Color Difference Key",
@@ -1057,22 +1057,22 @@
         {
           "english": "CC Cylinder",
           "chinese": "CC 圆柱体",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Environment",
           "chinese": "CC 环境",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Sphere",
           "chinese": "CC 球体",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Spotlight",
           "chinese": "CC 聚光灯",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "Drop Shadow",
@@ -1103,63 +1103,63 @@
         {
           "english": "CC Ball Action",
           "chinese": "CC 滚珠操作",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Bubbles",
           "chinese": "CC 气泡",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Drizzle",
           "chinese": "CC 细雨",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Hair",
           "chinese": "CC 毛发",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Mr. Mercury",
           "chinese": "CC 水银滴落",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Particle Systems II",
           "chinese": "CC 粒子系统 II",
           "archivedEnglish": "CC Particle Systems Ⅱ",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Particle World",
           "chinese": "CC 粒子仿真环境",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Pixel Polly",
           "chinese": "CC 像素多边形",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Rainfall",
           "chinese": "CC 下雨",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Scatterize",
           "chinese": "CC 散射",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Snowfall",
           "chinese": "CC 下雪",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Star Burst",
           "chinese": "CC 星爆",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "Foam",
@@ -1198,59 +1198,59 @@
         {
           "english": "CC Block Load",
           "chinese": "CC 块状载入",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Burn Film",
           "chinese": "CC 胶片灼烧",
           "archivedEnglish": "CC Burn Flim",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf",
           "namingNote": "Adobe 存档英文表拼作 CC Burn Flim，按 Cycore 手册及 AE 24.6.2 安装中的 BurnFilm.aex 核对为 CC Burn Film。"
         },
         {
           "english": "CC Glass",
           "chinese": "CC 玻璃",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC HexTile",
           "chinese": "CC 六边形拼贴",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Kaleida",
           "chinese": "CC 万花筒",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Mr. Smoothie",
           "chinese": "CC 像素溶解",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Plastic",
           "chinese": "CC 塑料",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC RepeTile",
           "chinese": "CC 边缘拼贴",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Threshold",
           "chinese": "CC 阈值",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Threshold RGB",
           "chinese": "CC 阈值 RGB",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Vignette",
           "chinese": "CC 晕影",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "Color Emboss",
@@ -1331,12 +1331,12 @@
         {
           "english": "CC Force Motion Blur",
           "chinese": "CC 强制运动模糊",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Wide Time",
           "chinese": "CC 宽泛时间",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "Echo",
@@ -1383,52 +1383,52 @@
         {
           "english": "CC Glass Wipe",
           "chinese": "CC 玻璃擦除",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Grid Wipe",
           "chinese": "CC 网格擦除",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Image Wipe",
           "chinese": "CC 图像擦除",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Jaws",
           "chinese": "CC 锯齿",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Light Wipe",
           "chinese": "CC 照明式擦除",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Line Sweep",
           "chinese": "CC 行扫描",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Radial ScaleWipe",
           "chinese": "CC 径向缩放擦除",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Scale Wipe",
           "chinese": "CC 缩放擦除",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC Twister",
           "chinese": "CC 扭曲",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "CC WarpoMatic",
           "chinese": "CC 溶解",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "Gradient Wipe",
@@ -1467,7 +1467,7 @@
         {
           "english": "CC Overbrights",
           "chinese": "CC 过亮",
-          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf"
         },
         {
           "english": "Cineon Converter",

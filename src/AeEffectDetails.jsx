@@ -28,6 +28,7 @@ export default function AeEffectDetails({ entry, onRelated }) {
       <h3><SlidersHorizontal size={17} />关键参数</h3>
       <dl className="material-pin-list">{entry.details.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
     </section>}
+    {entry.usage && <section className="material-detail-section"><h3><FlaskConical size={17} />使用要点</h3><p>{entry.usage}</p></section>}
     {entry.example && <section className="material-detail-section"><h3><FlaskConical size={17} />实战案例</h3><p>{entry.example}</p></section>}
     {(entry.caution || entry.legacy) && <section className="material-detail-section material-caution">
       <h3><Info size={17} />注意事项</h3>

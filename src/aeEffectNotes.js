@@ -1,4 +1,13 @@
 export const aeEffectNotes = {
+  Cartoon: {
+    guide: 'https://helpx.adobe.com/cn/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/stylize-effects.html',
+    note: '简化素材的颜色和阴影，沿识别到的边界加描边，得到卡通色块或线稿。',
+    aliases: '实拍卡通化 卡通描边 线稿 平涂 塞璐璐 卡通着色',
+    details: [['Render', '填充用于看色块，边缘用于看线稿，填充和边缘同时输出勾线与色块。'], ['Detail Radius / Detail Threshold', '半径越大，图像在找边前越平滑。阈值越低，越容易保留小细节。'], ['Shading Steps / Shading Smoothness', '阴影级数越少，明暗色块越分明。增加平滑度可让相邻色块过渡更柔和。'], ['Edge > Width / Softness', '分别调节线条粗细和描边与周围颜色间的柔和程度。']],
+    example: '把实拍道具做成 PV 里的手绘插图。先用填充模式减少阴影级数，把明暗整理成大块。再切到填充和边缘，用较细的线勾出轮廓，最后逐帧检查纹理复杂处有没有碎线闪动。',
+    caution: '镜头切换时分别检查实拍噪点与头发细节。降低细节阈值会保住更多纹理，也可能让细碎轮廓更明显。',
+    related: ['Bilateral Blur', 'Find Edges', 'Posterize'],
+  },
   'Displacement Map': {
     note: '按控制图层的像素值横向或纵向推移画面，适合热浪、水面和受击冲击波。',
     aliases: '置换贴图 像素偏移 折射 distortion heat haze 热扭曲',
