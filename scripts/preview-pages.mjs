@@ -7,12 +7,14 @@ import { resolve, sep, extname } from 'node:path'
 const root=resolve('dist'), prefix='/knowledge-preview/'
 const port=Number(process.argv.find((arg) => arg.startsWith('--port='))?.split('=')[1] || 5184)
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid preview port')
-const previewQuery=process.argv.includes('--ue') ? '?platform=ue' : '?tool=seamless'
+const startInAe=process.argv.includes('--ae')
+const startInUe=process.argv.includes('--ue')
+const previewQuery=startInAe ? '?platform=ae&category=builtin#catalog' : startInUe ? '?platform=ue' : '?tool=seamless'
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.gif':'image/gif','.txt':'text/plain; charset=utf-8','.woff2':'font/woff2'}
 http.createServer(async(req,res)=>{
  try {
   const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname)
-  if(pathname==='/'){res.writeHead(302,{Location:process.argv.includes('--ue') ? `${prefix}${previewQuery}` : prefix});res.end();return}
+  if(pathname==='/'){res.writeHead(302,{Location:startInAe || startInUe ? `${prefix}${previewQuery}` : prefix});res.end();return}
   if(!pathname.startsWith(prefix)){res.writeHead(404);res.end();return}
   if(process.argv.includes('--checks')&&pathname===prefix+'checks.html'){
    const body=await readFile('.preview-check/seamless-check.html');res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(body);return

@@ -1,8 +1,10 @@
 # 王恩涛｜视效知识库
 
-基于 React + Vite 的 AE、Blender 与 Unreal Engine 视效制作知识库。当前包含 484 条记录、37 个分类（AE 90 条、Blender 几何节点 16 条、Blender 材质节点 112 条、UE 266 条），支持检索、平台与分类筛选、多图案例详情和原图放大，并附带 RGBA 通道和四方连续贴图工作台。Blender 几何节点与材质节点提供独立的平台入口、分类和搜索范围。
+基于 React + Vite 的 AE、Blender 与 Unreal Engine 视效制作知识库。当前包含 765 条记录、37 个主分类（AE 371 条、Blender 几何节点 16 条、Blender 材质节点 112 条、UE 266 条），支持检索、平台与分类筛选、多图案例详情和原图放大，并附带 RGBA 通道和四方连续贴图工作台。Blender 几何节点与材质节点提供独立的平台入口、分类和搜索范围。
 
 `public/assets/knowledge` 与 `public/assets/blender` 保存了从原始 Notion 页面整理的案例图，网站部署后不依赖 Notion 的临时图片地址。Blender 内容包含原有的几何节点笔记，以及 12 类、112 条着色器节点速查。着色器说明整理自 [Blender 官方手册](https://docs.blender.org/manual/en/5.1/render/shader_nodes/index.html)，原文及改写内容遵循 [CC BY-SA 4.0](https://docs.blender.org/manual/en/5.1/about/license.html)。
+
+从「After Effects → AE 内置效果」可检索 Adobe 2024 年效果表的 290 条记录，22 个官方子分类集中在下拉菜单。列表支持中英文名、分类和制作关键词检索，并可筛有案例的效果。原有案例的动图在详情中点击播放。根目录的 `AE2024-Official-Effects-Index.json` 提供条目索引，实战说明位于 `src/aeEffectNotes.js`。
 
 UE 栏目包含 234 条节点笔记和 32 篇 Epic 分类文档导读，使用下拉选择器切换分类。节点笔记提供中文释义、接线例子、注意事项、官方来源和关联节点，部分节点配有引脚说明；19 个节点配有轻量原理示意。收藏保存在当前浏览器中。
 
@@ -29,7 +31,7 @@ pnpm dev
 pnpm build
 ```
 
-在 Windows 上，构建后双击 `preview-ue.cmd`，打开 [本地 UE 预览](http://127.0.0.1:5196/knowledge-preview/?platform=ue#catalog)。
+在 Windows 上，构建后可双击 `preview-ae.cmd` 启动 [AE 内置效果预览](http://127.0.0.1:5198/knowledge-preview/?platform=ae&category=builtin#catalog)，或双击 `preview-ue.cmd` 启动 [UE 预览](http://127.0.0.1:5196/knowledge-preview/?platform=ue#catalog)。
 
 使用 GitHub 替换包时，将解压内容覆盖到网站仓库根目录，再提交并推送到 `main`。仓库的 Pages 发布来源设为 GitHub Actions，工作流会构建并部署站点。
 

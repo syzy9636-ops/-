@@ -77,6 +77,7 @@ export const ueCategories = [
 
 export function matchesEntry(entry, query) {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  if (!terms.length) return true
   const searchable = [entry.title, entry.subtitle, entry.note, entry.example, entry.usage,
     entry.connection, entry.caution, entry.category, entry.categoryEnglish, entry.platform,
     entry.aliases, ...entry.tags, ...(entry.details || []).flat()].filter(Boolean).join(' ').toLowerCase()

@@ -1,0 +1,1495 @@
+{
+  "target": "After Effects 2024（24.x）",
+  "scope": "Adobe 在 2024 年留存于 Internet Archive 的效果列表。包含随附效果和旧版兼容条目。分类和条目数量取自 Adobe 文档表。",
+  "sources": {
+    "adobeArchivedEnglish": {
+      "url": "https://web.archive.org/web/20240917095919id_/https://helpx.adobe.com/after-effects/using/effect-list.html",
+      "captured": "2024-09-17",
+      "adobeLastModified": "2023-12-14"
+    },
+    "adobeArchivedChinese": {
+      "url": "https://web.archive.org/web/20241105003323id_/https://helpx.adobe.com/cn/after-effects/using/effect-list.html",
+      "captured": "2024-11-05",
+      "adobeLastModified": "2023-12-28"
+    },
+    "versionReference": "https://helpx.adobe.com/after-effects/desktop/get-started/technical-requirements/2024.html",
+    "cycoreReference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+  },
+  "researchNotes": [
+    {
+      "topic": "24.x 核对范围",
+      "finding": "本机 AfterFX.exe 版本为 24.6.2；核对了部分效果文件和随附插件目录。清单以 2024 年 Adobe 官方存档为依据。"
+    },
+    {
+      "topic": "控制图层的采样阶段",
+      "finding": "带输入选项的复合效果可选择 Source、Masks 或 Effects & Masks。需要包含源层变换时，可将变换与效果放入预合成，再读取预合成。",
+      "source": "https://blog.adobe.com/en/publish/2017/05/02/after-effects-cc-april-2017-in-depth-new-features"
+    },
+    {
+      "topic": "性能与色深",
+      "finding": "实际支持情况按使用的小版本与平台核对。这个索引保留历史效果名和官方说明入口，方便逐项验证。"
+    }
+  ],
+  "totals": {
+    "categories": 22,
+    "effects": 290,
+    "ccPrefixed": 69,
+    "obsolete": 9
+  },
+  "categories": [
+    {
+      "id": "3d-channel",
+      "english": "3D Channel",
+      "chinese": "3D 通道",
+      "count": 8,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/3d-channel-effects.html",
+      "researchFocus": "按素材中已有的深度、对象 ID 或 EXR 通道进行提取与遮罩。先确认源文件带有对应数据，并区分三维通道类别的 Depth of Field 和输入模糊图的 Camera Lens Blur。",
+      "effects": [
+        {
+          "english": "3D Channel Extract",
+          "chinese": "3D 通道提取"
+        },
+        {
+          "english": "Cryptomatte",
+          "chinese": "Cryptomatte"
+        },
+        {
+          "english": "Depth Matte",
+          "chinese": "深度遮罩"
+        },
+        {
+          "english": "Depth of Field",
+          "chinese": "景深"
+        },
+        {
+          "english": "Extractor",
+          "chinese": "提取器"
+        },
+        {
+          "english": "Fog 3D",
+          "chinese": "雾化 3D"
+        },
+        {
+          "english": "ID Matte",
+          "chinese": "ID 遮罩"
+        },
+        {
+          "english": "IDentifier",
+          "chinese": "标识符"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "english": "Audio",
+      "chinese": "音频",
+      "count": 10,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/audio-effects.html",
+      "researchFocus": "按播放方向、频段、动态变化、延迟和声道处理检索。Audio Spectrum、Audio Waveform 位于生成类别，用声音驱动图形。",
+      "effects": [
+        {
+          "english": "Backwards",
+          "chinese": "倒放"
+        },
+        {
+          "english": "Bass & Treble",
+          "chinese": "低音和高音"
+        },
+        {
+          "english": "Delay",
+          "chinese": "延迟"
+        },
+        {
+          "english": "Flange & Chorus",
+          "chinese": "变调与合声"
+        },
+        {
+          "english": "High-Low Pass",
+          "chinese": "高通/低通"
+        },
+        {
+          "english": "Modulator",
+          "chinese": "调制器"
+        },
+        {
+          "english": "Parametric EQ",
+          "chinese": "参数均衡"
+        },
+        {
+          "english": "Reverb",
+          "chinese": "混响"
+        },
+        {
+          "english": "Stereo Mixer",
+          "chinese": "立体声混合器"
+        },
+        {
+          "english": "Tone",
+          "chinese": "音调"
+        }
+      ]
+    },
+    {
+      "id": "blur-sharpen",
+      "english": "Blur & Sharpen",
+      "chinese": "模糊和锐化",
+      "count": 16,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/blur-sharpen-effects.html",
+      "researchFocus": "先区分均匀模糊、单通道模糊、用控制层分区的模糊，以及边缘保留。Camera Lens Blur 的焦距匹配控制图灰阶，Compound Blur 的亮度通常直接控制模糊量。",
+      "effects": [
+        {
+          "english": "Bilateral Blur",
+          "chinese": "双向模糊"
+        },
+        {
+          "english": "Camera Lens Blur",
+          "chinese": "摄像机镜头模糊"
+        },
+        {
+          "english": "Camera-Shake Deblur",
+          "chinese": "摄像机抖动去模糊"
+        },
+        {
+          "english": "CC Cross Blur",
+          "chinese": "CC 交叉模糊",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Radial Blur",
+          "chinese": "CC 径向模糊",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Radial Fast Blur",
+          "chinese": "CC 径向快速模糊",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Vector Blur",
+          "chinese": "CC 矢量模糊",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "Channel Blur",
+          "chinese": "通道模糊"
+        },
+        {
+          "english": "Compound Blur",
+          "chinese": "复合模糊"
+        },
+        {
+          "english": "Directional Blur",
+          "chinese": "定向模糊"
+        },
+        {
+          "english": "Fast Box Blur",
+          "chinese": "快速方框模糊"
+        },
+        {
+          "english": "Gaussian Blur",
+          "chinese": "高斯模糊"
+        },
+        {
+          "english": "Radial Blur",
+          "chinese": "径向模糊"
+        },
+        {
+          "english": "Sharpen",
+          "chinese": "锐化"
+        },
+        {
+          "english": "Smart Blur",
+          "chinese": "智能模糊"
+        },
+        {
+          "english": "Unsharp Mask",
+          "chinese": "钝化蒙版"
+        }
+      ]
+    },
+    {
+      "id": "mocha",
+      "english": "Boris FX Mocha",
+      "chinese": "Boris FX Mocha",
+      "count": 1,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
+      "researchFocus": "Mocha AE 是随附的 Boris FX 平面跟踪工具。跟踪完成后从效果控件提取跟踪数据，并向目标层导出边角定位或变换。",
+      "effects": [
+        {
+          "english": "Mocha AE",
+          "chinese": "Mocha AE"
+        }
+      ]
+    },
+    {
+      "id": "channel",
+      "english": "Channel",
+      "chinese": "通道",
+      "count": 13,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/channel-effects.html",
+      "researchFocus": "用输入来自本层还是控制层来区分 Shift Channels、Set Channels 和 Set Matte。检视 RGBA 结果时分别看颜色和 Alpha，处理半透明边缘时也要查素材的预乘解释。",
+      "effects": [
+        {
+          "english": "Arithmetic",
+          "chinese": "算术"
+        },
+        {
+          "english": "Blend",
+          "chinese": "混合"
+        },
+        {
+          "english": "Calculations",
+          "chinese": "计算"
+        },
+        {
+          "english": "CC Composite",
+          "chinese": "CC 合成",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "Channel Combiner",
+          "chinese": "通道合成器"
+        },
+        {
+          "english": "Compound Arithmetic",
+          "chinese": "复合运算"
+        },
+        {
+          "english": "Invert",
+          "chinese": "反转"
+        },
+        {
+          "english": "Minimax",
+          "chinese": "最小/最大"
+        },
+        {
+          "english": "Remove Color Matting",
+          "chinese": "移除颜色遮罩"
+        },
+        {
+          "english": "Set Channels",
+          "chinese": "设置通道"
+        },
+        {
+          "english": "Set Matte",
+          "chinese": "设置遮罩"
+        },
+        {
+          "english": "Shift Channels",
+          "chinese": "转换通道"
+        },
+        {
+          "english": "Solid Composite",
+          "chinese": "固态层合成"
+        }
+      ]
+    },
+    {
+      "id": "cineware",
+      "english": "CINEMA 4D",
+      "chinese": "CINEMA 4D",
+      "count": 1,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/work-with-other-applications/work-with-cinema-4d-and-cineware/c4d.html",
+      "researchFocus": "CINEWARE 是随附的 Maxon 集成，可在 AE 中使用 Cinema 4D 场景。查阅时分别核对渲染器、相机、场景图层和多通道输出。",
+      "effects": [
+        {
+          "english": "CINEWARE",
+          "chinese": "CINEWARE"
+        }
+      ]
+    },
+    {
+      "id": "color-correction",
+      "english": "Color Correction",
+      "chinese": "颜色校正",
+      "count": 35,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/adjust-colors/work-with-color-correction-effects/color-correction-effects.html",
+      "researchFocus": "区分曝光控制、通道曲线、灰阶重映射和分区调整。Colorama 转换到一个输出色轮，配色时核对是否改写原 Alpha。",
+      "effects": [
+        {
+          "english": "Auto Color",
+          "chinese": "自动颜色"
+        },
+        {
+          "english": "Auto Contrast",
+          "chinese": "自动对比度"
+        },
+        {
+          "english": "Auto Levels",
+          "chinese": "自动色阶"
+        },
+        {
+          "english": "Black & White",
+          "chinese": "黑色和白色"
+        },
+        {
+          "english": "Brightness & Contrast",
+          "chinese": "亮度和对比度"
+        },
+        {
+          "english": "Broadcast Colors",
+          "chinese": "广播颜色"
+        },
+        {
+          "english": "CC Color Neutralizer",
+          "chinese": "CC 颜色中和剂",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Color Offset",
+          "chinese": "CC 色彩偏移",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Kernel",
+          "chinese": "CC 内核",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Toner",
+          "chinese": "CC 调色器",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "Change Color",
+          "chinese": "更改颜色"
+        },
+        {
+          "english": "Change to Color",
+          "chinese": "更改为颜色"
+        },
+        {
+          "english": "Channel Mixer",
+          "chinese": "通道混合器"
+        },
+        {
+          "english": "Color Balance",
+          "chinese": "颜色平衡"
+        },
+        {
+          "english": "Color Balance (HLS)",
+          "chinese": "颜色平衡 (HLS)"
+        },
+        {
+          "english": "Color Link",
+          "chinese": "颜色链接"
+        },
+        {
+          "english": "Color Stabilizer",
+          "chinese": "颜色稳定器"
+        },
+        {
+          "english": "Colorama",
+          "chinese": "色光"
+        },
+        {
+          "english": "Curves",
+          "chinese": "曲线"
+        },
+        {
+          "english": "Equalize",
+          "chinese": "色调均化"
+        },
+        {
+          "english": "Exposure",
+          "chinese": "曝光度"
+        },
+        {
+          "english": "Gamma/Pedestal/Gain",
+          "chinese": "灰度系数/基值/增益"
+        },
+        {
+          "english": "Hue/Saturation",
+          "chinese": "色相/饱和度"
+        },
+        {
+          "english": "Leave Color",
+          "chinese": "保留颜色"
+        },
+        {
+          "english": "Levels",
+          "chinese": "色阶"
+        },
+        {
+          "english": "Levels (Individual Controls)",
+          "chinese": "色阶（单独控件）"
+        },
+        {
+          "english": "Lumetri Color",
+          "chinese": "Lumetri 颜色"
+        },
+        {
+          "english": "Photo Filter",
+          "chinese": "照片滤镜"
+        },
+        {
+          "english": "PS Arbitrary Map",
+          "chinese": "PS 任意映射"
+        },
+        {
+          "english": "Selective Color",
+          "chinese": "可选颜色"
+        },
+        {
+          "english": "Shadow/Highlight",
+          "chinese": "阴影/高光"
+        },
+        {
+          "english": "Tint",
+          "chinese": "色调"
+        },
+        {
+          "english": "Tritone",
+          "chinese": "三色调"
+        },
+        {
+          "english": "Vibrance",
+          "chinese": "自然饱和度"
+        },
+        {
+          "english": "Video Limiter",
+          "chinese": "视频限幅器"
+        }
+      ]
+    },
+    {
+      "id": "distort",
+      "english": "Distort",
+      "chinese": "扭曲",
+      "count": 37,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/distort-effects.html",
+      "researchFocus": "区分控制图驱动、内置噪波、固定控制点和自动求解的扭曲。置换图需要核对横纵通道、参考层读取方式和图层边界。",
+      "effects": [
+        {
+          "english": "Bezier Warp",
+          "chinese": "贝塞尔曲线变形"
+        },
+        {
+          "english": "Bulge",
+          "chinese": "凸出"
+        },
+        {
+          "english": "CC Bend It",
+          "chinese": "CC 区域弯曲",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Bender",
+          "chinese": "CC 变调器",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Blobbylize",
+          "chinese": "CC 融化",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Flo Motion",
+          "chinese": "CC 折叠运动",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Griddler",
+          "chinese": "CC 网格变形",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Lens",
+          "chinese": "CC 镜头",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Page Turn",
+          "chinese": "CC 翻页",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Power Pin",
+          "chinese": "CC 四角扯动",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Ripple Pulse",
+          "chinese": "CC 波纹脉冲",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Slant",
+          "chinese": "CC 倾斜",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Smear",
+          "chinese": "CC 旋涡条纹",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Split",
+          "chinese": "CC 拆分",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Split 2",
+          "chinese": "CC 拆分 2",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Tiler",
+          "chinese": "CC 拼贴",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "Corner Pin",
+          "chinese": "边角定位"
+        },
+        {
+          "english": "Detail-preserving Upscale",
+          "chinese": "保留细节放大"
+        },
+        {
+          "english": "Displacement Map",
+          "chinese": "置换图"
+        },
+        {
+          "english": "Liquify",
+          "chinese": "液化"
+        },
+        {
+          "english": "Magnify",
+          "chinese": "放大"
+        },
+        {
+          "english": "Mesh Warp",
+          "chinese": "网格变形"
+        },
+        {
+          "english": "Mirror",
+          "chinese": "镜像"
+        },
+        {
+          "english": "Offset",
+          "chinese": "偏移"
+        },
+        {
+          "english": "Optics Compensation",
+          "chinese": "光学补偿"
+        },
+        {
+          "english": "Polar Coordinates",
+          "chinese": "极坐标"
+        },
+        {
+          "english": "Reshape",
+          "chinese": "改变形状"
+        },
+        {
+          "english": "Ripple",
+          "chinese": "波纹"
+        },
+        {
+          "english": "Rolling Shutter Repair",
+          "chinese": "果冻效应修复"
+        },
+        {
+          "english": "Smear",
+          "chinese": "涂抹"
+        },
+        {
+          "english": "Spherize",
+          "chinese": "球面化"
+        },
+        {
+          "english": "Transform",
+          "chinese": "变换"
+        },
+        {
+          "english": "Turbulent Displace",
+          "chinese": "湍流置换"
+        },
+        {
+          "english": "Twirl",
+          "chinese": "旋转扭曲"
+        },
+        {
+          "english": "Warp",
+          "chinese": "变形"
+        },
+        {
+          "english": "Warp Stabilizer",
+          "chinese": "变形稳定器"
+        },
+        {
+          "english": "Wave Warp",
+          "chinese": "波形变形"
+        }
+      ]
+    },
+    {
+      "id": "expression-controls",
+      "english": "Expression Controls",
+      "chinese": "表达式控制",
+      "count": 8,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-controls/expression-controls.html",
+      "researchFocus": "用滑块、复选框、下拉菜单、点和图层选择等控件承载表达式的输入。控件要被目标属性引用后才会驱动可见效果。",
+      "effects": [
+        {
+          "english": "3D Point Control",
+          "chinese": "3D 点控制"
+        },
+        {
+          "english": "Angle Control",
+          "chinese": "角度控制"
+        },
+        {
+          "english": "Checkbox Control",
+          "chinese": "复选框控制"
+        },
+        {
+          "english": "Color Control",
+          "chinese": "颜色控制"
+        },
+        {
+          "english": "Dropdown Menu Control",
+          "chinese": "下拉菜单控件"
+        },
+        {
+          "english": "Layer Control",
+          "chinese": "图层控制"
+        },
+        {
+          "english": "Point Control",
+          "chinese": "点控制"
+        },
+        {
+          "english": "Slider Control",
+          "chinese": "滑块控制"
+        }
+      ]
+    },
+    {
+      "id": "generate",
+      "english": "Generate",
+      "chinese": "生成",
+      "count": 26,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/generate-effects.html",
+      "researchFocus": "按输入查找程序图案、颜色或渐变、音频可视化和基于路径的生成效果。用透明背景或原图叠加时核对合成模式。",
+      "effects": [
+        {
+          "english": "4-Color Gradient",
+          "chinese": "四色渐变"
+        },
+        {
+          "english": "Advanced Lightning",
+          "chinese": "高级闪电"
+        },
+        {
+          "english": "Audio Spectrum",
+          "chinese": "音频频谱"
+        },
+        {
+          "english": "Audio Waveform",
+          "chinese": "音频波形"
+        },
+        {
+          "english": "Beam",
+          "chinese": "光束"
+        },
+        {
+          "english": "CC Glue Gun",
+          "chinese": "CC 胶水喷枪",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Light Burst 2.5",
+          "chinese": "CC 光线缩放 2.5",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Light Rays",
+          "chinese": "CC 光束",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Light Sweep",
+          "chinese": "CC 光线扫描",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Threads",
+          "chinese": "CC 线状穿梭",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "Cell Pattern",
+          "chinese": "单元格图案"
+        },
+        {
+          "english": "Checkerboard",
+          "chinese": "棋盘"
+        },
+        {
+          "english": "Circle",
+          "chinese": "圆形"
+        },
+        {
+          "english": "Ellipse",
+          "chinese": "椭圆"
+        },
+        {
+          "english": "Eyedropper Fill",
+          "chinese": "吸管填充"
+        },
+        {
+          "english": "Fill",
+          "chinese": "填充"
+        },
+        {
+          "english": "Fractal",
+          "chinese": "分形"
+        },
+        {
+          "english": "Gradient Ramp",
+          "chinese": "梯度渐变"
+        },
+        {
+          "english": "Grid",
+          "chinese": "网格"
+        },
+        {
+          "english": "Lens Flare",
+          "chinese": "镜头光晕"
+        },
+        {
+          "english": "Paint Bucket",
+          "chinese": "油漆桶"
+        },
+        {
+          "english": "Radio Waves",
+          "chinese": "无线电波"
+        },
+        {
+          "english": "Scribble",
+          "chinese": "涂写"
+        },
+        {
+          "english": "Stroke",
+          "chinese": "描边"
+        },
+        {
+          "english": "Vegas",
+          "chinese": "勾画"
+        },
+        {
+          "english": "Write-on",
+          "chinese": "写入"
+        }
+      ]
+    },
+    {
+      "id": "immersive-video",
+      "english": "Immersive Video",
+      "chinese": "沉浸式视频",
+      "count": 12,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/immersive-video-and-vr/immersive-video-effects/vr-effects.html",
+      "researchFocus": "用于等距柱状全景画面的转换和处理。查阅时记录输入和输出投影，并检查画面左右接缝。",
+      "effects": [
+        {
+          "english": "VR Blur",
+          "chinese": "VR 模糊"
+        },
+        {
+          "english": "VR Chromatic Aberrations",
+          "chinese": "VR 色差"
+        },
+        {
+          "english": "VR Color Gradients",
+          "chinese": "VR 颜色渐变"
+        },
+        {
+          "english": "VR Converter",
+          "chinese": "VR 转换器"
+        },
+        {
+          "english": "VR De-Noise",
+          "chinese": "VR 降噪"
+        },
+        {
+          "english": "VR Digital Glitch",
+          "chinese": "VR 数字故障"
+        },
+        {
+          "english": "VR Fractal Noise",
+          "chinese": "VR 分形杂色"
+        },
+        {
+          "english": "VR Glow",
+          "chinese": "VR 发光"
+        },
+        {
+          "english": "VR Plane to Sphere",
+          "chinese": "VR 平面到球面"
+        },
+        {
+          "english": "VR Rotate Sphere",
+          "chinese": "VR 旋转球面"
+        },
+        {
+          "english": "VR Sharpen",
+          "chinese": "VR 锐化"
+        },
+        {
+          "english": "VR Sphere to Plane",
+          "chinese": "VR 球面到平面"
+        }
+      ]
+    },
+    {
+      "id": "keying",
+      "english": "Keying",
+      "chinese": "抠像",
+      "count": 10,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/work-with-keying-effects/keying-effects.html",
+      "researchFocus": "分别处理主体 Alpha、边缘细节和溢色。用随附的 Keylight 取屏幕颜色时，可用官方三效果预设保留推荐的操作顺序。",
+      "effects": [
+        {
+          "english": "Advanced Spill Suppressor",
+          "chinese": "高级溢出抑制器"
+        },
+        {
+          "english": "CC Simple Wire Removal",
+          "chinese": "CC 简单去除钢丝",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "Color Difference Key",
+          "chinese": "颜色差值键"
+        },
+        {
+          "english": "Color Range",
+          "chinese": "颜色范围"
+        },
+        {
+          "english": "Difference Matte",
+          "chinese": "差值遮罩"
+        },
+        {
+          "english": "Extract",
+          "chinese": "Extract"
+        },
+        {
+          "english": "Inner/Outer Key",
+          "chinese": "内部/外部键"
+        },
+        {
+          "english": "Key Cleaner",
+          "chinese": "抠像清除器"
+        },
+        {
+          "english": "Keylight (1.2)",
+          "chinese": "Keylight (1.2)",
+          "reference": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/work-with-keying-effects/keying-effects.html"
+        },
+        {
+          "english": "Linear Color Key",
+          "chinese": "线性颜色键"
+        }
+      ]
+    },
+    {
+      "id": "matte",
+      "english": "Matte",
+      "chinese": "遮罩",
+      "count": 5,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/matte-effects.html",
+      "researchFocus": "简单阻塞工具正值收边、负值扩边。遮罩内部有缺口时查 Matte Choker，需要保留运动模糊和发丝时查 Refine Soft Matte。",
+      "effects": [
+        {
+          "english": "Matte Choker",
+          "chinese": "遮罩阻塞工具"
+        },
+        {
+          "english": "Mocha shape",
+          "chinese": "Mocha 形状",
+          "reference": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html"
+        },
+        {
+          "english": "Refine Hard Matte",
+          "chinese": "调整实边遮罩"
+        },
+        {
+          "english": "Refine Soft Matte",
+          "chinese": "调整柔和遮罩"
+        },
+        {
+          "english": "Simple Choker",
+          "chinese": "简单阻塞工具"
+        }
+      ]
+    },
+    {
+      "id": "noise-grain",
+      "english": "Noise & Grain",
+      "chinese": "杂色和颗粒",
+      "count": 12,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/noise-grain-effects.html",
+      "researchFocus": "区分生成纹理、估算和匹配颗粒、去噪。做可循环程序纹理要核对演化与其余有动画的参数是否一同回到起点。",
+      "effects": [
+        {
+          "english": "Add Grain",
+          "chinese": "添加颗粒"
+        },
+        {
+          "english": "Dust & Scratches",
+          "chinese": "蒙尘与划痕"
+        },
+        {
+          "english": "Fractal Noise",
+          "chinese": "分形杂色"
+        },
+        {
+          "english": "Match Grain",
+          "chinese": "匹配颗粒"
+        },
+        {
+          "english": "Median",
+          "chinese": "中间值"
+        },
+        {
+          "english": "Median (Legacy)",
+          "chinese": "中间值（旧版）"
+        },
+        {
+          "english": "Noise",
+          "chinese": "杂色"
+        },
+        {
+          "english": "Noise Alpha",
+          "chinese": "杂色 Alpha"
+        },
+        {
+          "english": "Noise HLS",
+          "chinese": "杂色 HLS"
+        },
+        {
+          "english": "Noise HLS Auto",
+          "chinese": "杂色 HLS 自动"
+        },
+        {
+          "english": "Remove Grain",
+          "chinese": "移除颗粒"
+        },
+        {
+          "english": "Turbulent Noise",
+          "chinese": "湍流杂色"
+        }
+      ]
+    },
+    {
+      "id": "obsolete",
+      "english": "Obsolete",
+      "chinese": "过时",
+      "count": 9,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/obsolete-effects.html",
+      "researchFocus": "为旧项目兼容提供查询入口。逐项记录替代方案时要考虑渲染结果差异，尤其是旧版与普通高斯模糊。",
+      "effects": [
+        {
+          "english": "Basic 3D",
+          "chinese": "基本 3D"
+        },
+        {
+          "english": "Basic Text",
+          "chinese": "基本文字"
+        },
+        {
+          "english": "Color Key",
+          "chinese": "颜色键"
+        },
+        {
+          "english": "Gaussian Blur (Legacy)",
+          "chinese": "高斯模糊（旧版）"
+        },
+        {
+          "english": "Lightning",
+          "chinese": "闪光"
+        },
+        {
+          "english": "Luma Key",
+          "chinese": "亮度键"
+        },
+        {
+          "english": "Path Text",
+          "chinese": "路径文本"
+        },
+        {
+          "english": "Reduce Interlace Flicker",
+          "chinese": "减少交错闪烁"
+        },
+        {
+          "english": "Spill Suppressor",
+          "chinese": "溢出抑制器"
+        }
+      ]
+    },
+    {
+      "id": "perspective",
+      "english": "Perspective",
+      "chinese": "透视",
+      "count": 10,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/perspective-effects.html",
+      "researchFocus": "同时包含摄像机跟踪、立体视图和 Alpha 边界风格化效果。使用投影或阴影时分别检查效果顺序和图层边界。",
+      "effects": [
+        {
+          "english": "3D Camera Tracker",
+          "chinese": "3D 摄像机跟踪器"
+        },
+        {
+          "english": "3D Glasses",
+          "chinese": "3D 眼镜"
+        },
+        {
+          "english": "Bevel Alpha",
+          "chinese": "斜面 Alpha"
+        },
+        {
+          "english": "Bevel Edges",
+          "chinese": "边缘斜面"
+        },
+        {
+          "english": "CC Cylinder",
+          "chinese": "CC 圆柱体",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Environment",
+          "chinese": "CC 环境",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Sphere",
+          "chinese": "CC 球体",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Spotlight",
+          "chinese": "CC 聚光灯",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "Drop Shadow",
+          "chinese": "投影"
+        },
+        {
+          "english": "Radial Shadow",
+          "chinese": "径向阴影"
+        }
+      ]
+    },
+    {
+      "id": "simulation",
+      "english": "Simulation",
+      "chinese": "模拟",
+      "count": 18,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/simulation-effects.html",
+      "researchFocus": "按发射、寿命、力场、材质和控制层拆解。Particle Playground 可用点、图层或文字作为粒子，修改过的粒子源可先预合成再引用。",
+      "effects": [
+        {
+          "english": "Card Dance",
+          "chinese": "卡片动画"
+        },
+        {
+          "english": "Caustics",
+          "chinese": "焦散"
+        },
+        {
+          "english": "CC Ball Action",
+          "chinese": "CC 滚珠操作",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Bubbles",
+          "chinese": "CC 气泡",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Drizzle",
+          "chinese": "CC 细雨",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Hair",
+          "chinese": "CC 毛发",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Mr. Mercury",
+          "chinese": "CC 水银滴落",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Particle Systems II",
+          "chinese": "CC 粒子系统 II",
+          "archivedEnglish": "CC Particle Systems Ⅱ",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Particle World",
+          "chinese": "CC 粒子仿真环境",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Pixel Polly",
+          "chinese": "CC 像素多边形",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Rainfall",
+          "chinese": "CC 下雨",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Scatterize",
+          "chinese": "CC 散射",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Snowfall",
+          "chinese": "CC 下雪",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Star Burst",
+          "chinese": "CC 星爆",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "Foam",
+          "chinese": "泡沫"
+        },
+        {
+          "english": "Particle Playground",
+          "chinese": "粒子运动场"
+        },
+        {
+          "english": "Shatter",
+          "chinese": "碎片"
+        },
+        {
+          "english": "Wave World",
+          "chinese": "波形环境"
+        }
+      ]
+    },
+    {
+      "id": "stylize",
+      "english": "Stylize",
+      "chinese": "风格化",
+      "count": 25,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/stylize-effects.html",
+      "researchFocus": "区分边缘提取、辉光、像素化、图块平铺和表面质感。发光重点查阈值、半径、强度和基于色值或 Alpha 的输入。",
+      "effects": [
+        {
+          "english": "Brush Strokes",
+          "chinese": "画笔描边"
+        },
+        {
+          "english": "Cartoon",
+          "chinese": "卡通"
+        },
+        {
+          "english": "CC Block Load",
+          "chinese": "CC 块状载入",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Burn Film",
+          "chinese": "CC 胶片灼烧",
+          "archivedEnglish": "CC Burn Flim",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf",
+          "namingNote": "Adobe 存档英文表拼作 CC Burn Flim，按 Cycore 手册及 AE 24.6.2 安装中的 BurnFilm.aex 核对为 CC Burn Film。"
+        },
+        {
+          "english": "CC Glass",
+          "chinese": "CC 玻璃",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC HexTile",
+          "chinese": "CC 六边形拼贴",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Kaleida",
+          "chinese": "CC 万花筒",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Mr. Smoothie",
+          "chinese": "CC 像素溶解",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Plastic",
+          "chinese": "CC 塑料",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC RepeTile",
+          "chinese": "CC 边缘拼贴",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Threshold",
+          "chinese": "CC 阈值",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Threshold RGB",
+          "chinese": "CC 阈值 RGB",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Vignette",
+          "chinese": "CC 晕影",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "Color Emboss",
+          "chinese": "彩色浮雕"
+        },
+        {
+          "english": "Emboss",
+          "chinese": "浮雕"
+        },
+        {
+          "english": "Find Edges",
+          "chinese": "查找边缘"
+        },
+        {
+          "english": "Glow",
+          "chinese": "发光"
+        },
+        {
+          "english": "Mosaic",
+          "chinese": "马赛克"
+        },
+        {
+          "english": "Motion Tile",
+          "chinese": "动态拼贴"
+        },
+        {
+          "english": "Posterize",
+          "chinese": "色调分离"
+        },
+        {
+          "english": "Roughen Edges",
+          "chinese": "毛边"
+        },
+        {
+          "english": "Scatter",
+          "chinese": "散布"
+        },
+        {
+          "english": "Strobe Light",
+          "chinese": "闪光灯"
+        },
+        {
+          "english": "Texturize",
+          "chinese": "纹理化"
+        },
+        {
+          "english": "Threshold",
+          "chinese": "阈值"
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "english": "Text",
+      "chinese": "文本",
+      "count": 2,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/add-text/text-effects/text-effects.html",
+      "researchFocus": "Numbers 与 Timecode 是应用到图层的效果。查看参数时区分数字格式、关键帧驱动和时间码来源。",
+      "effects": [
+        {
+          "english": "Numbers",
+          "chinese": "编号"
+        },
+        {
+          "english": "Timecode",
+          "chinese": "时间码"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "english": "Time",
+      "chinese": "时间",
+      "count": 8,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/time-effects.html",
+      "researchFocus": "区分历史帧叠加、重新取样、时间置换和运动矢量处理。Echo 对纯图层变换需要先预合成，逐区改取样时间可查 Time Displacement。",
+      "effects": [
+        {
+          "english": "CC Force Motion Blur",
+          "chinese": "CC 强制运动模糊",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Wide Time",
+          "chinese": "CC 宽泛时间",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "Echo",
+          "chinese": "残影"
+        },
+        {
+          "english": "Pixel Motion Blur",
+          "chinese": "像素运动模糊"
+        },
+        {
+          "english": "Posterize Time",
+          "chinese": "色调分离时间"
+        },
+        {
+          "english": "Time Difference",
+          "chinese": "时差"
+        },
+        {
+          "english": "Time Displacement",
+          "chinese": "时间置换"
+        },
+        {
+          "english": "Timewarp",
+          "chinese": "时间扭曲"
+        }
+      ]
+    },
+    {
+      "id": "transition",
+      "english": "Transition",
+      "chinese": "过渡",
+      "count": 17,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/transition-effects.html",
+      "researchFocus": "以转场完成度为主线，比较随机块、几何方向、灰阶图和格点序列。Gradient Wipe 读取同一合成的灰阶层，暗部较早透明。",
+      "effects": [
+        {
+          "english": "Block Dissolve",
+          "chinese": "块溶解"
+        },
+        {
+          "english": "Card Wipe",
+          "chinese": "卡片擦除"
+        },
+        {
+          "english": "CC Glass Wipe",
+          "chinese": "CC 玻璃擦除",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Grid Wipe",
+          "chinese": "CC 网格擦除",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Image Wipe",
+          "chinese": "CC 图像擦除",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Jaws",
+          "chinese": "CC 锯齿",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Light Wipe",
+          "chinese": "CC 照明式擦除",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Line Sweep",
+          "chinese": "CC 行扫描",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Radial ScaleWipe",
+          "chinese": "CC 径向缩放擦除",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Scale Wipe",
+          "chinese": "CC 缩放擦除",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC Twister",
+          "chinese": "CC 扭曲",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "CC WarpoMatic",
+          "chinese": "CC 溶解",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "Gradient Wipe",
+          "chinese": "渐变擦除"
+        },
+        {
+          "english": "Iris Wipe",
+          "chinese": "光圈擦除"
+        },
+        {
+          "english": "Linear Wipe",
+          "chinese": "线性擦除"
+        },
+        {
+          "english": "Radial Wipe",
+          "chinese": "径向擦除"
+        },
+        {
+          "english": "Venetian Blinds",
+          "chinese": "百叶窗"
+        }
+      ]
+    },
+    {
+      "id": "utility",
+      "english": "Utility",
+      "chinese": "实用工具",
+      "count": 7,
+      "guide": "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/utility-effects.html",
+      "researchFocus": "包含色彩转换与边界处理。Grow Bounds 应紧接在需要更大输入缓冲区的效果之前。",
+      "effects": [
+        {
+          "english": "Apply Color LUT",
+          "chinese": "应用颜色 LUT"
+        },
+        {
+          "english": "CC Overbrights",
+          "chinese": "CC 过亮",
+          "reference": "https://www.cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.7.1%20Manual.pdf"
+        },
+        {
+          "english": "Cineon Converter",
+          "chinese": "Cineon 转换器"
+        },
+        {
+          "english": "Color Profile Converter",
+          "chinese": "颜色配置文件转换器"
+        },
+        {
+          "english": "Grow Bounds",
+          "chinese": "范围扩散"
+        },
+        {
+          "english": "HDR Compander",
+          "chinese": "HDR 压缩扩展器"
+        },
+        {
+          "english": "HDR Highlight Compression",
+          "chinese": "HDR 高光压缩"
+        }
+      ]
+    }
+  ]
+}

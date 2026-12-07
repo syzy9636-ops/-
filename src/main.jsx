@@ -34,8 +34,10 @@ import {
 } from 'lucide-react'
 import gsap from 'gsap'
 import { allEntries, blenderHome, categories, notionHome, platforms } from './data'
+import { aeEffectGroups, aeEffectsHome, aeNativeCategoryId } from './aeEffects.js'
 import { matchesEntry, ueHome, ueOfficialCategoryId } from './ueMaterials.js'
 import { MaterialDetails } from './MaterialGuide.jsx'
+import AeEffectDetails from './AeEffectDetails.jsx'
 import BlenderShaderDetails from './BlenderShaderDetails.jsx'
 import { blenderManual } from './blenderShader.js'
 import PlatformArtwork from './PlatformArtwork.jsx'
@@ -63,6 +65,11 @@ const initialCategory = () => {
   const platform = initialPlatform()
   return categories.find((category) => category.id === requested && (platform === 'all' || category.platform === platform))?.id || 'all'
 }
+const initialAeEffectGroup = () => {
+  if (initialCategory() !== aeNativeCategoryId) return 'all'
+  const requested = new URLSearchParams(window.location.search).get('effectGroup')
+  return aeEffectGroups.some((group) => group.id === requested) ? requested : 'all'
+}
 const initialTool = () => {
   const tool = new URLSearchParams(window.location.search).get('tool')
   return ['rgba', 'seamless'].includes(tool) ? tool : null
@@ -77,7 +84,6 @@ const entryAssetExtensions = {
   psoft: ['webp', 'webp', 'gif', 'webp', 'webp', 'webp', 'webp', 'gif', 'gif', 'webp', 'gif', 'webp', 'gif', 'gif', 'webp', 'webp', 'webp', 'gif', 'gif', 'webp', 'webp', 'webp', 'webp', 'webp', 'webp'],
   visual: ['webp', 'webp', 'webp', 'webp', 'gif', 'gif', 'webp', 'gif', 'webp', 'webp', 'gif', 'webp', 'webp', 'webp', 'gif', 'gif', 'webp', 'gif', 'webp', 'gif', 'webp', 'webp', 'gif', 'webp', 'webp', 'webp', 'webp', 'webp'],
   material: ['webp', 'webp', 'webp', 'webp', 'webp'],
-  builtin: ['webp', 'webp', 'webp', 'gif', 'webp', 'gif', 'webp', 'webp', 'webp'],
   scripts: ['webp', 'webp', 'webp', 'webp', 'webp', 'webp'],
 }
 
@@ -1146,7 +1152,8 @@ function Sidebar({ activePlatform, activeCategory, activeTool, onPlatformChange,
 }
 
 function DetailDrawer({ entry, onClose, onImageOpen, savedNodes, onToggleSaved, onRelated }) {
-  const imageUrls = entry ? entryImageUrls(entry) : []
+  const isAeEffect = entry?.kind === 'ae-effect'
+  const imageUrls = entry && !isAeEffect ? entryImageUrls(entry) : []
   const isUeEntry = entry?.platform === 'ue'
   const drawerRef = useRef(null)
   const closeRef = useRef(onClose)
@@ -1180,7 +1187,7 @@ function DetailDrawer({ entry, onClose, onImageOpen, savedNodes, onToggleSaved, 
   return (
     <div className={`detail-layer ${entry ? 'is-open' : ''}`} aria-hidden={!entry}>
       <button className="detail-backdrop" type="button" aria-label="关闭详情" onClick={onClose} tabIndex={entry ? 0 : -1} />
-      <aside ref={drawerRef} className={`detail-drawer ${isUeEntry || entry?.kind === 'shader-node' ? 'material-drawer' : ''}`} role="dialog" aria-modal="true" aria-label={entry ? `${entry.title} 详情` : '条目详情'}>
+      <aside ref={drawerRef} className={`detail-drawer ${isUeEntry || isAeEffect || entry?.kind === 'shader-node' ? 'material-drawer' : ''}`} role="dialog" aria-modal="true" aria-label={entry ? `${entry.title} 详情` : '条目详情'}>
         {entry && (
           <>
             <header className="detail-topbar">
@@ -1199,17 +1206,24 @@ function DetailDrawer({ entry, onClose, onImageOpen, savedNodes, onToggleSaved, 
               ))}
             </div>
             <div className="detail-copy">
-              <span className={`detail-category tone-text-${entry.tone}`}>{entry.category}</span>
+              <span className={`detail-category tone-text-${entry.tone}`}>{entry.effectGroupLabel || entry.category}</span>
               <h2>{entry.title}</h2>
               {entry.subtitle && <div className="material-subtitle">{entry.subtitle}</div>}
-              <p>{entry.note}</p>
-              <div className="detail-tags">{entry.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+              {entry.note && <p>{entry.note}</p>}
+              {entry.tags.length > 0 && <div className="detail-tags">{entry.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
               {isUeEntry && <MaterialDetails key={entry.id} entry={entry} saved={savedNodes.includes(entry.title)} onToggleSaved={onToggleSaved} onRelated={onRelated} />}
+              {isAeEffect && <AeEffectDetails key={entry.id} entry={entry} onImageOpen={onImageOpen} onRelated={onRelated} />}
               {entry.kind === 'shader-node' && <BlenderShaderDetails entry={entry} />}
             </div>
             <div className="detail-source">
               {isUeEntry ? (
                 <a href={entry.source} target="_blank" rel="noreferrer">Epic文档 <ArrowUpRight size={17} /></a>
+              ) : isAeEffect ? (
+                <div className="ae-effect-sources">
+                  <a href={entry.effectGroupGuide} target="_blank" rel="noreferrer">Adobe 文档 <ArrowUpRight size={17} /></a>
+                  {entry.source !== entry.effectGroupGuide && <a href={entry.source} target="_blank" rel="noreferrer">插件官方说明 <ArrowUpRight size={17} /></a>}
+                  {entry.caseSource && <a href={entry.caseSource} target="_blank" rel="noreferrer">原有案例笔记 <ArrowUpRight size={17} /></a>}
+                </div>
               ) : entry.kind === 'shader-node' ? (
                 <>
                   <span>内容来源</span>
@@ -1256,11 +1270,26 @@ function ImageLightbox({ image, alt, onClose }) {
   )
 }
 
+function CatalogCategoryPicker({ value, options, onChange, label = '分类' }) {
+  return <label className="ue-category-picker">
+    <span>{label}</span>
+    <span className="ue-category-input">
+      <select value={value} onChange={(event) => onChange(event.target.value)}>
+        <option value="all">全部分类</option>
+        {options.map((category) => <option key={category.id} value={category.id}>{category.label}</option>)}
+      </select>
+      <ChevronDown size={16} aria-hidden="true" />
+    </span>
+  </label>
+}
+
 function App() {
   const [activePlatform, setActivePlatform] = useState(initialPlatform)
   const [activeCategory, setActiveCategory] = useState(initialCategory)
   const [activeTool, setActiveTool] = useState(initialTool)
   const [query, setQuery] = useState('')
+  const [aeEffectGroup, setAeEffectGroup] = useState(initialAeEffectGroup)
+  const [aeCaseOnly, setAeCaseOnly] = useState(false)
   const [selectedEntry, setSelectedEntry] = useState(null)
   const [lightbox, setLightbox] = useState(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -1277,6 +1306,7 @@ function App() {
   const appRef = useRef(null)
   const heroArtRef = useRef(null)
   const catalogRef = useRef(null)
+  const isAeEffects = activeCategory === aeNativeCategoryId
 
   const toggleSaved = (name) => {
     const next = savedNodes.includes(name) ? savedNodes.filter((value) => value !== name) : [...savedNodes, name]
@@ -1296,15 +1326,16 @@ function App() {
   const filteredEntries = useMemo(() => {
     return scopedEntries.filter((entry) => {
       const inCategory = activeCategory === 'all' || entry.categoryId === activeCategory
+      const inEffectScope = !isAeEffects || ((aeEffectGroup === 'all' || entry.effectGroup === aeEffectGroup) && (!aeCaseOnly || entry.hasCase))
       const inNodeFilter = nodeFilter === 'all' || (activePlatform === 'ue'
         ? (nodeFilter === 'common' ? entry.common : nodeFilter === 'saved' ? savedNodes.includes(entry.title) : entry.nodeType === nodeFilter)
         : activePlatform === 'blender-material' && entry.kind === 'shader-node' &&
           (nodeFilter === 'common' ? entry.common : entry.engine.includes(nodeFilter === 'cycles' ? 'Cycles' : 'Eevee')))
-      return inCategory && inNodeFilter && matchesEntry(entry, deferredQuery)
+      return inCategory && inEffectScope && inNodeFilter && matchesEntry(entry, deferredQuery)
     })
-  }, [activeCategory, activePlatform, deferredQuery, scopedEntries, nodeFilter, savedNodes])
+  }, [activeCategory, activePlatform, aeEffectGroup, aeCaseOnly, isAeEffects, deferredQuery, scopedEntries, nodeFilter, savedNodes])
 
-  useEffect(() => { setVisibleCount(24) }, [activeCategory, activePlatform, deferredQuery, nodeFilter])
+  useEffect(() => { setVisibleCount(24) }, [activeCategory, activePlatform, aeEffectGroup, aeCaseOnly, deferredQuery, nodeFilter])
 
   const activeCategoryInfo = categories.find((category) => category.id === activeCategory)
   const activeLabel = activeCategoryInfo?.label || (activePlatform === 'ue' ? 'UE 材质节点' : activePlatformInfo.label)
@@ -1338,9 +1369,12 @@ function App() {
     setActiveCategory('all')
     setNodeFilter('all')
     setQuery('')
+    setAeEffectGroup('all')
+    setAeCaseOnly(false)
     setVisibleCount(24)
     const url = new URL(window.location.href)
     url.searchParams.delete('category')
+    url.searchParams.delete('effectGroup')
     if (platformId === 'all') url.searchParams.delete('platform')
     else url.searchParams.set('platform', platformId)
     window.history.replaceState(null, '', url)
@@ -1351,10 +1385,32 @@ function App() {
     setActiveCategory(categoryId)
     if (categoryId === ueOfficialCategoryId && nodeFilter !== 'saved') setNodeFilter('all')
     const nextUrl = new URL(window.location.href)
+    if (categoryId !== aeNativeCategoryId) {
+      setAeEffectGroup('all')
+      setAeCaseOnly(false)
+      nextUrl.searchParams.delete('effectGroup')
+    }
     if (categoryId === 'all') nextUrl.searchParams.delete('category')
     else nextUrl.searchParams.set('category', categoryId)
     window.history.replaceState(null, '', nextUrl)
     if (scroll) catalogRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
+  }
+
+  const chooseAeEffectGroup = (groupId) => {
+    setAeEffectGroup(groupId)
+    const url = new URL(window.location.href)
+    if (groupId === 'all') url.searchParams.delete('effectGroup')
+    else url.searchParams.set('effectGroup', groupId)
+    window.history.replaceState(null, '', url)
+  }
+
+  const resetFilters = () => {
+    setQuery('')
+    setNodeFilter('all')
+    if (isAeEffects) {
+      chooseAeEffectGroup('all')
+      setAeCaseOnly(false)
+    } else chooseCategory('all', false)
   }
 
   const chooseTool = (tool) => {
@@ -1366,10 +1422,15 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
   const activeToolLabel = activeTool === 'seamless' ? '四方连续贴图' : 'RGBA 通道工具'
+  const currentSource = isAeEffects ? { url: aeEffectsHome, label: 'Adobe 效果表' } : sourceForPlatform(activePlatform)
 
   useLayoutEffect(() => {
+    const opensAeCatalogue = initialCategory() === aeNativeCategoryId
+    if (opensAeCatalogue && window.location.hash === '#catalog') {
+      catalogRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
+    }
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion || initialTool()) return undefined
+    if (reduceMotion || initialTool() || opensAeCatalogue) return undefined
     const context = gsap.context(() => {
       const timeline = gsap.timeline({ defaults: { ease: 'expo.out' } })
       if (window.matchMedia('(min-width: 901px)').matches) {
@@ -1405,15 +1466,15 @@ function App() {
   }, [])
 
   return (
-    <div className={`knowledge-app ${activeTool === 'seamless' ? 'is-seamless' : ''}`} ref={appRef}>
-      {!activeTool && <><BackgroundVideo /><AmbientField /><ScrollBlur /></>}
+    <div className={`knowledge-app ${activeTool === 'seamless' ? 'is-seamless' : ''} ${!activeTool && isAeEffects ? 'is-ae-effects' : ''}`} ref={appRef}>
+      {!activeTool && !isAeEffects && <><BackgroundVideo /><AmbientField /><ScrollBlur /></>}
       <Sidebar activePlatform={activePlatform} activeCategory={activeCategory} activeTool={activeTool} onPlatformChange={choosePlatform} onCategoryChange={chooseCategory} onToolChange={chooseTool} open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <main className="app-main">
         <header className="utility-bar">
           <button className="mobile-menu" type="button" onClick={() => setSidebarOpen(true)} aria-label="打开分类菜单"><Menu size={19} /></button>
           <div className="breadcrumb"><span>{activeTool ? 'EXTENSION TOOL' : 'FX NOTES'}</span><i /> <strong>{activeTool ? activeToolLabel : activeLabel}</strong></div>
-          {activeTool ? <button className="source-link tool-back-link" type="button" onClick={() => chooseTool(null)}>返回知识库 <ArrowUpRight size={16} /></button> : <a className="source-link" href={sourceForPlatform(activePlatform).url} target="_blank" rel="noreferrer">{sourceForPlatform(activePlatform).label} <ArrowUpRight size={16} /></a>}
+          {activeTool ? <button className="source-link tool-back-link" type="button" onClick={() => chooseTool(null)}>返回知识库 <ArrowUpRight size={16} /></button> : <a className="source-link" href={currentSource.url} target="_blank" rel="noreferrer">{currentSource.label} <ArrowUpRight size={16} /></a>}
         </header>
 
         <SeamlessTool active={activeTool === 'seamless'} />
@@ -1423,11 +1484,11 @@ function App() {
             <span className="hero-eyebrow">{heroCopy.eyebrow}</span>
             <h1 className="knowledge-title"><WarpText text="视效知识库" /></h1>
             <p className="hero-summary">{heroCopy.summary}</p>
-            <label className="search-shell">
+            {!isAeEffects && <label className="search-shell">
               <Search size={20} />
               <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索工具、节点或关键词" aria-label="搜索知识库" />
               <kbd>{filteredEntries.length}</kbd>
-            </label>
+            </label>}
             <div className="hero-stats">
               <div className="hero-stat"><strong>{scopedEntries.length}</strong><span>条记录<br />当前平台</span></div>
               <div className="hero-stat"><strong>{visibleCategories.length}</strong><span>个分类<br />知识分组</span></div>
@@ -1443,30 +1504,29 @@ function App() {
           <nav className="catalog-platforms" aria-label="快速切换平台">{platforms.map((platform) => <button type="button" key={platform.id} className={activePlatform === platform.id ? 'is-active' : ''} aria-pressed={activePlatform === platform.id} onClick={() => choosePlatform(platform.id)}>{platform.label}{platform.id === 'ue' && <span>UE</span>}</button>)}</nav>
           <div className="catalog-heading">
             <div><span>KNOWLEDGE INDEX</span><h2>{activeLabel}</h2></div>
-            <p>当前显示 <strong>{filteredEntries.length}</strong> 条记录</p>
+            <p aria-live="polite">当前显示 <strong>{filteredEntries.length}</strong> 条记录</p>
           </div>
 
-          {activePlatform !== 'ue' && <div className="filter-strip" role="tablist" aria-label="快速分类筛选">
+          {activePlatform !== 'ue' && !isAeEffects && <div className="filter-strip" role="tablist" aria-label="快速分类筛选">
             <button className={activeCategory === 'all' ? 'is-active' : ''} type="button" onClick={() => chooseCategory('all')}>全部</button>
             {visibleCategories.map((category) => <button className={activeCategory === category.id ? 'is-active' : ''} type="button" onClick={() => chooseCategory(category.id)} key={category.id}>{category.platform === 'ue' && activePlatform === 'all' ? 'UE · ' : ''}{category.label}</button>)}
           </div>}
 
           {activePlatform === 'ue' && <div className="material-index-tools ue-catalog-controls">
-            <label className="ue-category-picker">
-              <span>分类</span>
-              <span className="ue-category-input">
-                <select value={activeCategory} onChange={(event) => chooseCategory(event.target.value, false)}>
-                  <option value="all">全部分类</option>
-                  {visibleCategories.map((category) => <option key={category.id} value={category.id}>{category.label}</option>)}
-                </select>
-                <ChevronDown size={16} aria-hidden="true" />
-              </span>
-            </label>
+            <CatalogCategoryPicker value={activeCategory} options={visibleCategories} onChange={(id) => chooseCategory(id, false)} />
             <div className="material-filters" aria-label="节点筛选">{[
               ['all', '全部记录'],
               ...(activeCategory === ueOfficialCategoryId ? [] : [['function', '材质函数'], ['expression', '材质表达式'], ['common', '常用节点']]),
               ['saved', '已收藏'],
             ].map(([id, label]) => <button type="button" key={id} onClick={() => setNodeFilter(id)} aria-pressed={nodeFilter === id} className={nodeFilter === id ? 'is-active' : ''}>{id === 'saved' && <Bookmark size={14} />}{label}</button>)}</div>
+          </div>}
+          {isAeEffects && <div className="material-index-tools ae-catalog-controls">
+            <label className="search-shell ae-effect-search">
+              <Search size={17} aria-hidden="true" />
+              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜效果名或用途，如热浪、残影" aria-label="搜索 AE 内置效果" />
+            </label>
+            <CatalogCategoryPicker value={aeEffectGroup} options={aeEffectGroups} label="Adobe 分类" onChange={chooseAeEffectGroup} />
+            <div className="material-filters"><button type="button" aria-pressed={aeCaseOnly} className={aeCaseOnly ? 'is-active' : ''} onClick={() => setAeCaseOnly((value) => !value)}>有案例</button></div>
           </div>}
           {activePlatform === 'blender-material' && <div className="material-index-tools">
             <div className="material-filters" aria-label="Blender 节点筛选">{[['all', '全部'], ['common', '常用材质节点'], ['cycles', 'Cycles'], ['eevee', 'Eevee']].map(([id, label]) => <button type="button" key={id} onClick={() => setNodeFilter(id)} aria-pressed={nodeFilter === id} className={nodeFilter === id ? 'is-active' : ''}>{label}</button>)}</div>
@@ -1475,17 +1535,17 @@ function App() {
           {saveNotice && <p className="save-notice" role="status">{saveNotice}</p>}
 
           {filteredEntries.length ? (
-            <AnimatedContent asChild distance={100} direction="vertical" duration={0.8} ease="power3.out" blur={0} stagger={0.08} threshold={0.1}>
+            <AnimatedContent asChild enabled={!isAeEffects} distance={100} direction="vertical" duration={0.8} ease="power3.out" blur={0} stagger={0.08} threshold={0.1}>
             <div className="entry-grid">
               {filteredEntries.slice(0, visibleCount).map((entry) => (
                 <BorderGlow key={entry.id} asChild edgeSensitivity={30} glowColor="40 80 80" borderRadius={8} glowRadius={40} glowIntensity={1} coneSpread={25} animated={false} colors={['#c084fc', '#f472b6', '#38bdf8']}>
-                <button className={`entry-card tone-${entry.tone} ${entry.platform === 'ue' || entry.kind === 'shader-node' ? 'material-entry' : ''}`} type="button" onClick={() => setSelectedEntry(entry)} key={entry.id}>
-                  <span className="entry-number">{entry.platform === 'ue' ? `UE / ${entry.number}` : entry.kind === 'shader-node' ? `BL / ${entry.number}` : entry.number}{entry.platform === 'ue' && savedNodes.includes(entry.title) && <Bookmark size={14} fill="currentColor" />}</span>
-                  {entry.platform !== 'ue' && entry.kind !== 'shader-node' && <span className="entry-media"><img src={entryPreviewUrl(entry)} alt="" loading="lazy" decoding="async" fetchPriority="low" /></span>}
-                  <span className="entry-category">{entry.category}</span>
+                <button className={`entry-card tone-${entry.tone} ${entry.kind === 'ae-effect' ? 'ae-effect-entry' : entry.platform === 'ue' || entry.kind === 'shader-node' ? 'material-entry' : ''}`} type="button" onClick={() => setSelectedEntry(entry)} key={entry.id}>
+                  {entry.kind !== 'ae-effect' && <span className="entry-number">{entry.platform === 'ue' ? `UE / ${entry.number}` : entry.kind === 'shader-node' ? `BL / ${entry.number}` : entry.number}{entry.platform === 'ue' && savedNodes.includes(entry.title) && <Bookmark size={14} fill="currentColor" />}</span>}
+                  {entry.platform !== 'ue' && entry.kind !== 'shader-node' && entry.kind !== 'ae-effect' && <span className="entry-media"><img src={entryPreviewUrl(entry)} alt="" loading="lazy" decoding="async" fetchPriority="low" /></span>}
+                  <span className="entry-category">{entry.effectGroupLabel || entry.category}</span>
                   <h3>{entry.title}</h3>
                   {entry.subtitle && <span className="entry-chinese">{entry.subtitle}</span>}
-                  <p>{entry.note}</p>
+                  {entry.note && <p>{entry.note}</p>}
                   <span className="entry-footer"><i>{entry.tags.slice(0, 3).join(' / ')}</i><ChevronRight size={18} /></span>
                 </button>
                 </BorderGlow>
@@ -1493,7 +1553,7 @@ function App() {
             </div>
             </AnimatedContent>
           ) : (
-            <div className="empty-state"><Search size={26} /><h3>{nodeFilter === 'saved' ? '当前范围内暂无收藏' : '没有找到对应记录'}</h3><p>{nodeFilter === 'saved' ? '打开详情即可收藏，也可以放宽分类或搜索条件。' : '尝试使用工具名称、中文释义或用途关键词，例如 lerp、菲涅尔、溶解。'}</p><button type="button" onClick={() => { setQuery(''); chooseCategory('all', false); setNodeFilter('all') }}>重置筛选</button></div>
+            <div className="empty-state"><Search size={26} /><h3>{nodeFilter === 'saved' ? '当前范围内暂无收藏' : '没有找到对应记录'}</h3><p>{nodeFilter === 'saved' ? '打开详情即可收藏，也可以放宽分类或搜索条件。' : isAeEffects ? '可尝试效果的英文名、中文名或用途，例如置换图、Echo、热浪。' : '尝试使用工具名称、中文释义或用途关键词，例如 lerp、菲涅尔、溶解。'}</p><button type="button" onClick={resetFilters}>重置筛选</button></div>
           )}
           {filteredEntries.length > visibleCount && <div className="catalog-more"><span>已显示 {Math.min(visibleCount, filteredEntries.length)} / {filteredEntries.length} 条</span><button type="button" onClick={() => setVisibleCount((count) => count + 24)}>加载更多记录 <ChevronRight size={16} /></button></div>}
           {activePlatform === 'ue' && <p className="material-coverage">收录 {scopedEntries.filter((entry) => entry.kind === 'material-node').length} 条节点笔记和 {scopedEntries.filter((entry) => entry.kind === 'material-reference').length} 条 Epic 分类文档导读。节点可用英文名、中文名或制作关键词检索，每条记录均附官方来源。</p>}
@@ -1505,11 +1565,14 @@ function App() {
         <footer className="site-footer">
           <span>© 2026 王恩涛 / {activeTool ? '扩展工具' : '视效知识库'}</span>
           <span>{activeTool ? '本地纹理通道合并与拆分工具' : 'AE / Blender / UE 制作经验索引'}</span>
-          {activeTool ? <button className="footer-tool-link" type="button" onClick={() => chooseTool(null)}>返回知识库 <ArrowUpRight size={14} /></button> : <a href={sourceForPlatform(activePlatform).url} target="_blank" rel="noreferrer">{sourceForPlatform(activePlatform).label} <ArrowUpRight size={14} /></a>}
+          {activeTool ? <button className="footer-tool-link" type="button" onClick={() => chooseTool(null)}>返回知识库 <ArrowUpRight size={14} /></button> : <a href={currentSource.url} target="_blank" rel="noreferrer">{currentSource.label} <ArrowUpRight size={14} /></a>}
         </footer>
       </main>
 
-      <DetailDrawer entry={selectedEntry} onClose={() => setSelectedEntry(null)} onImageOpen={(image, alt) => setLightbox({ image, alt })} savedNodes={savedNodes} onToggleSaved={toggleSaved} onRelated={(name) => setSelectedEntry(allEntries.find((entry) => entry.platform === 'ue' && entry.title === name))} />
+      <DetailDrawer entry={selectedEntry} onClose={() => setSelectedEntry(null)} onImageOpen={(image, alt) => setLightbox({ image, alt })} savedNodes={savedNodes} onToggleSaved={toggleSaved} onRelated={(name) => {
+        const related = allEntries.find((entry) => entry.platform === selectedEntry?.platform && entry.title === name)
+        if (related) setSelectedEntry(related)
+      }} />
       <ImageLightbox image={lightbox?.image} alt={lightbox?.alt} onClose={() => setLightbox(null)} />
     </div>
   )

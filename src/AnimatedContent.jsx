@@ -7,12 +7,12 @@ const bounded = (value, min, max) => Math.max(min, Math.min(max, Number(value) |
 export default function AnimatedContent({
   children, distance = 100, direction = 'vertical', duration = .8,
   ease = 'power3.out', blur = 0, stagger = .08, threshold = .1,
-  asChild = false, className = '', ...rest
+  asChild = false, enabled = true, className = '', ...rest
 }) {
   const rootRef = useRef(null)
   useLayoutEffect(() => {
     const root = rootRef.current
-    if (!root) return undefined
+    if (!root || !enabled) return undefined
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
     const tracked = new Set(), seen = new WeakSet()
     const offset = bounded(distance, -500, 500)
@@ -83,7 +83,7 @@ export default function AnimatedContent({
       media.removeEventListener('change', reduceMotion)
       context.revert()
     }
-  }, [distance, direction, duration, ease, blur, stagger, threshold, asChild])
+  }, [distance, direction, duration, ease, blur, stagger, threshold, asChild, enabled])
   if (asChild) {
     const child = Children.only(children)
     return cloneElement(child, { ...rest, ref: rootRef, className: `${child.props.className || ''} animated-content ${className}`.trim() })

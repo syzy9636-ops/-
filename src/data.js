@@ -1,5 +1,6 @@
 import { ueCategories } from './ueMaterials.js'
 import { blenderShaderCategories } from './blenderShader.js'
+import { aeNativeCategory } from './aeEffects.js'
 
 export const notionHome = 'https://app.notion.com/p/3d2b7a683ee780978d25c7036df98238?source=copy_link'
 export const blenderHome = 'https://app.notion.com/p/Blender-3d4b7a683ee78001a2f0d5b0b83b9302?pvs=25'
@@ -134,26 +135,7 @@ export const categories = [
       item('Fractal Noise 3D', '生成支持三维摄像机的云海与体积效果。', ['云层', '三维']),
     ],
   },
-  {
-    id: 'builtin',
-    platform: 'ae',
-    label: 'AE 内置效果',
-    english: 'NATIVE EFFECTS',
-    short: 'AE',
-    tone: 'violet',
-    source: 'https://app.notion.com/p/AE-3d3b7a683ee78095aa65d139c9b8ff17?pvs=25',
-    entries: [
-      item('CC Particle World', '制作粒子发射或激光炮，并能与三维摄像机交互。', ['粒子', '三维']),
-      item('CC Page Turn', '快速生成纸张翻页效果。', ['转场', '纸张']),
-      item('色光', '常与色阶、线性颜色键组合，用画面颜色提取蒙版。', ['颜色', '遮罩']),
-      item('CC Block Load', '生成像素块加载动画。', ['像素', '动画']),
-      item('CC Flo Motion', '创建双控制点的吸引、喷出和流动扭曲。', ['扭曲', '流动']),
-      item('CC Mr. Mercury', '把图层转化为水、火焰或粘稠液体喷出效果。', ['液体', '粒子']),
-      item('CC Mr. Smoothie', '取两个颜色点，将图层颜色重新映射到取样色。', ['颜色', '映射']),
-      item('CC Smear', '用两个控制点完成扭曲、拉伸和膨胀，也可制作掀开效果。', ['扭曲', '表达式']),
-      item('CC Slant', '进行倾斜和斜切扭曲，也可制作二维素材的伪三维阴影。', ['倾斜', '阴影']),
-    ],
-  },
+  aeNativeCategory,
   {
     id: 'scripts',
     platform: 'ae',
