@@ -90,13 +90,16 @@ const entryAssetExtensions = {
 const entryImageUrl = (entry) => {
   if (entry.platform === 'ue' || entry.kind === 'shader-node') return null
   if (entry.images?.length) return `${assetBase}assets/${entry.images[0]}`
+  if (entry.kind === 'ae-effect') return null
   const extension = entryAssetExtensions[entry.categoryId]?.[Number(entry.number) - 1] || 'webp'
   return `${assetBase}assets/knowledge/${entry.categoryId}-${entry.number}.${extension}`
 }
 
 const entryPreviewUrl = (entry) => {
   if (entry.platform === 'ue' || entry.kind === 'shader-node') return null
+  if (entry.casePoster) return `${assetBase}assets/${entry.casePoster}`
   if (entry.images?.length) return `${assetBase}assets/${entry.images[0]}`
+  if (entry.kind === 'ae-effect') return null
   const extension = entryAssetExtensions[entry.categoryId]?.[Number(entry.number) - 1] || 'webp'
   const base = `${assetBase}assets/knowledge/${entry.categoryId}-${entry.number}`
   return extension === 'gif' ? `${assetBase}assets/knowledge/posters/${entry.categoryId}-${entry.number}.jpg` : `${base}.${extension}`
@@ -1153,7 +1156,8 @@ function Sidebar({ activePlatform, activeCategory, activeTool, onPlatformChange,
 
 function DetailDrawer({ entry, onClose, onImageOpen, savedNodes, onToggleSaved, onRelated }) {
   const isAeEffect = entry?.kind === 'ae-effect'
-  const imageUrls = entry && !isAeEffect ? entryImageUrls(entry) : []
+  const imageUrls = entry ? entryImageUrls(entry) : []
+  const casePoster = entry?.casePoster ? `${assetBase}assets/${entry.casePoster}` : null
   const isUeEntry = entry?.platform === 'ue'
   const drawerRef = useRef(null)
   const closeRef = useRef(onClose)
@@ -1187,7 +1191,7 @@ function DetailDrawer({ entry, onClose, onImageOpen, savedNodes, onToggleSaved, 
   return (
     <div className={`detail-layer ${entry ? 'is-open' : ''}`} aria-hidden={!entry}>
       <button className="detail-backdrop" type="button" aria-label="关闭详情" onClick={onClose} tabIndex={entry ? 0 : -1} />
-      <aside ref={drawerRef} className={`detail-drawer ${isUeEntry || isAeEffect || entry?.kind === 'shader-node' ? 'material-drawer' : ''}`} role="dialog" aria-modal="true" aria-label={entry ? `${entry.title} 详情` : '条目详情'}>
+      <aside ref={drawerRef} className={`detail-drawer ${isUeEntry || entry?.kind === 'shader-node' ? 'material-drawer' : ''}`} role="dialog" aria-modal="true" aria-label={entry ? `${entry.title} 详情` : '条目详情'}>
         {entry && (
           <>
             <header className="detail-topbar">
@@ -1197,10 +1201,10 @@ function DetailDrawer({ entry, onClose, onImageOpen, savedNodes, onToggleSaved, 
             <div className="detail-index"><span>{entry.number}</span><i /></div>
             <div className="detail-media-list">
               {imageUrls.map((image, index) => (
-                <button className="detail-media-trigger" type="button" onClick={() => onImageOpen(image, `${entry.title} 案例图 ${index + 1}`)} aria-label={`放大案例图 ${index + 1}`} key={image}>
+                <button className="detail-media-trigger" type="button" onClick={() => onImageOpen(image, `${entry.title} 案例图 ${index + 1}`)} aria-label={casePoster && index === 0 ? '播放案例动图' : `放大案例图 ${index + 1}`} key={image}>
                   <figure className="detail-media">
-                    <img src={image} alt={`${entry.title} 案例图 ${index + 1}`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-                    <span className="detail-media-hint">点击查看大图</span>
+                    <img src={index === 0 && casePoster ? casePoster : image} alt={`${entry.title} 案例图 ${index + 1}`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+                    <span className="detail-media-hint">{casePoster && index === 0 ? '点击播放动图' : '点击查看大图'}</span>
                   </figure>
                 </button>
               ))}
@@ -1212,7 +1216,7 @@ function DetailDrawer({ entry, onClose, onImageOpen, savedNodes, onToggleSaved, 
               {entry.note && <p>{entry.note}</p>}
               {entry.tags.length > 0 && <div className="detail-tags">{entry.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
               {isUeEntry && <MaterialDetails key={entry.id} entry={entry} saved={savedNodes.includes(entry.title)} onToggleSaved={onToggleSaved} onRelated={onRelated} />}
-              {isAeEffect && <AeEffectDetails key={entry.id} entry={entry} onImageOpen={onImageOpen} onRelated={onRelated} />}
+              {isAeEffect && <AeEffectDetails key={entry.id} entry={entry} onRelated={onRelated} />}
               {entry.kind === 'shader-node' && <BlenderShaderDetails entry={entry} />}
             </div>
             <div className="detail-source">
@@ -1305,6 +1309,7 @@ function App() {
   const deferredQuery = useDeferredValue(query)
   const appRef = useRef(null)
   const heroArtRef = useRef(null)
+  const searchInputRef = useRef(null)
   const catalogRef = useRef(null)
   const isAeEffects = activeCategory === aeNativeCategoryId
 
@@ -1430,7 +1435,7 @@ function App() {
       catalogRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
     }
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion || initialTool() || opensAeCatalogue) return undefined
+    if (reduceMotion || initialTool()) return undefined
     const context = gsap.context(() => {
       const timeline = gsap.timeline({ defaults: { ease: 'expo.out' } })
       if (window.matchMedia('(min-width: 901px)').matches) {
@@ -1466,8 +1471,8 @@ function App() {
   }, [])
 
   return (
-    <div className={`knowledge-app ${activeTool === 'seamless' ? 'is-seamless' : ''} ${!activeTool && isAeEffects ? 'is-ae-effects' : ''}`} ref={appRef}>
-      {!activeTool && !isAeEffects && <><BackgroundVideo /><AmbientField /><ScrollBlur /></>}
+    <div className={`knowledge-app ${activeTool === 'seamless' ? 'is-seamless' : ''}`} ref={appRef}>
+      {!activeTool && <><BackgroundVideo /><AmbientField /><ScrollBlur /></>}
       <Sidebar activePlatform={activePlatform} activeCategory={activeCategory} activeTool={activeTool} onPlatformChange={choosePlatform} onCategoryChange={chooseCategory} onToolChange={chooseTool} open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <main className="app-main">
@@ -1484,11 +1489,11 @@ function App() {
             <span className="hero-eyebrow">{heroCopy.eyebrow}</span>
             <h1 className="knowledge-title"><WarpText text="视效知识库" /></h1>
             <p className="hero-summary">{heroCopy.summary}</p>
-            {!isAeEffects && <label className="search-shell">
+            <label className="search-shell">
               <Search size={20} />
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索工具、节点或关键词" aria-label="搜索知识库" />
+              <input ref={searchInputRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={isAeEffects ? '搜效果名或用途，如热浪、残影' : '搜索工具、节点或关键词'} aria-label="搜索知识库" />
               <kbd>{filteredEntries.length}</kbd>
-            </label>}
+            </label>
             <div className="hero-stats">
               <div className="hero-stat"><strong>{scopedEntries.length}</strong><span>条记录<br />当前平台</span></div>
               <div className="hero-stat"><strong>{visibleCategories.length}</strong><span>个分类<br />知识分组</span></div>
@@ -1507,9 +1512,9 @@ function App() {
             <p aria-live="polite">当前显示 <strong>{filteredEntries.length}</strong> 条记录</p>
           </div>
 
-          {activePlatform !== 'ue' && !isAeEffects && <div className="filter-strip" role="tablist" aria-label="快速分类筛选">
-            <button className={activeCategory === 'all' ? 'is-active' : ''} type="button" onClick={() => chooseCategory('all')}>全部</button>
-            {visibleCategories.map((category) => <button className={activeCategory === category.id ? 'is-active' : ''} type="button" onClick={() => chooseCategory(category.id)} key={category.id}>{category.platform === 'ue' && activePlatform === 'all' ? 'UE · ' : ''}{category.label}</button>)}
+          {activePlatform !== 'ue' && <div className="filter-strip" role="group" aria-label="快速分类筛选">
+            <button className={activeCategory === 'all' ? 'is-active' : ''} aria-pressed={activeCategory === 'all'} type="button" onClick={() => chooseCategory('all')}>全部</button>
+            {visibleCategories.map((category) => <button className={activeCategory === category.id ? 'is-active' : ''} aria-pressed={activeCategory === category.id} type="button" onClick={() => chooseCategory(category.id)} key={category.id}>{category.platform === 'ue' && activePlatform === 'all' ? 'UE · ' : ''}{category.label}</button>)}
           </div>}
 
           {activePlatform === 'ue' && <div className="material-index-tools ue-catalog-controls">
@@ -1521,12 +1526,11 @@ function App() {
             ].map(([id, label]) => <button type="button" key={id} onClick={() => setNodeFilter(id)} aria-pressed={nodeFilter === id} className={nodeFilter === id ? 'is-active' : ''}>{id === 'saved' && <Bookmark size={14} />}{label}</button>)}</div>
           </div>}
           {isAeEffects && <div className="material-index-tools ae-catalog-controls">
-            <label className="search-shell ae-effect-search">
-              <Search size={17} aria-hidden="true" />
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜效果名或用途，如热浪、残影" aria-label="搜索 AE 内置效果" />
-            </label>
             <CatalogCategoryPicker value={aeEffectGroup} options={aeEffectGroups} label="Adobe 分类" onChange={chooseAeEffectGroup} />
-            <div className="material-filters"><button type="button" aria-pressed={aeCaseOnly} className={aeCaseOnly ? 'is-active' : ''} onClick={() => setAeCaseOnly((value) => !value)}>有案例</button></div>
+            <div className="material-filters">
+              <button type="button" aria-pressed={aeCaseOnly} className={aeCaseOnly ? 'is-active' : ''} onClick={() => setAeCaseOnly((value) => !value)}>有案例</button>
+              <button type="button" onClick={() => searchInputRef.current?.focus()}><Search size={15} aria-hidden="true" />搜索效果</button>
+            </div>
           </div>}
           {activePlatform === 'blender-material' && <div className="material-index-tools">
             <div className="material-filters" aria-label="Blender 节点筛选">{[['all', '全部'], ['common', '常用材质节点'], ['cycles', 'Cycles'], ['eevee', 'Eevee']].map(([id, label]) => <button type="button" key={id} onClick={() => setNodeFilter(id)} aria-pressed={nodeFilter === id} className={nodeFilter === id ? 'is-active' : ''}>{label}</button>)}</div>
@@ -1535,21 +1539,24 @@ function App() {
           {saveNotice && <p className="save-notice" role="status">{saveNotice}</p>}
 
           {filteredEntries.length ? (
-            <AnimatedContent asChild enabled={!isAeEffects} distance={100} direction="vertical" duration={0.8} ease="power3.out" blur={0} stagger={0.08} threshold={0.1}>
+            <AnimatedContent asChild distance={100} direction="vertical" duration={0.8} ease="power3.out" blur={0} stagger={0.08} threshold={0.1}>
             <div className="entry-grid">
-              {filteredEntries.slice(0, visibleCount).map((entry) => (
-                <BorderGlow key={entry.id} asChild edgeSensitivity={30} glowColor="40 80 80" borderRadius={8} glowRadius={40} glowIntensity={1} coneSpread={25} animated={false} colors={['#c084fc', '#f472b6', '#38bdf8']}>
-                <button className={`entry-card tone-${entry.tone} ${entry.kind === 'ae-effect' ? 'ae-effect-entry' : entry.platform === 'ue' || entry.kind === 'shader-node' ? 'material-entry' : ''}`} type="button" onClick={() => setSelectedEntry(entry)} key={entry.id}>
-                  {entry.kind !== 'ae-effect' && <span className="entry-number">{entry.platform === 'ue' ? `UE / ${entry.number}` : entry.kind === 'shader-node' ? `BL / ${entry.number}` : entry.number}{entry.platform === 'ue' && savedNodes.includes(entry.title) && <Bookmark size={14} fill="currentColor" />}</span>}
-                  {entry.platform !== 'ue' && entry.kind !== 'shader-node' && entry.kind !== 'ae-effect' && <span className="entry-media"><img src={entryPreviewUrl(entry)} alt="" loading="lazy" decoding="async" fetchPriority="low" /></span>}
-                  <span className="entry-category">{entry.effectGroupLabel || entry.category}</span>
-                  <h3>{entry.title}</h3>
-                  {entry.subtitle && <span className="entry-chinese">{entry.subtitle}</span>}
-                  {entry.note && <p>{entry.note}</p>}
-                  <span className="entry-footer"><i>{entry.tags.slice(0, 3).join(' / ')}</i><ChevronRight size={18} /></span>
-                </button>
-                </BorderGlow>
-              ))}
+              {filteredEntries.slice(0, visibleCount).map((entry) => {
+                const previewUrl = entryPreviewUrl(entry)
+                return (
+                  <BorderGlow key={entry.id} asChild edgeSensitivity={30} glowColor="40 80 80" borderRadius={8} glowRadius={40} glowIntensity={1} coneSpread={25} animated={false} colors={['#c084fc', '#f472b6', '#38bdf8']}>
+                    <button className={`entry-card tone-${entry.tone}${entry.kind === 'ae-effect' ? ' ae-effect-entry' : ''}${previewUrl ? '' : ' material-entry'}`} type="button" onClick={() => setSelectedEntry(entry)}>
+                      <span className="entry-number">{entry.platform === 'ue' ? `UE / ${entry.number}` : entry.kind === 'shader-node' ? `BL / ${entry.number}` : entry.number}{entry.platform === 'ue' && savedNodes.includes(entry.title) && <Bookmark size={14} fill="currentColor" />}</span>
+                      {previewUrl && <span className="entry-media"><img src={previewUrl} alt="" loading="lazy" decoding="async" fetchPriority="low" /></span>}
+                      <span className="entry-category">{entry.effectGroupLabel || entry.category}</span>
+                      <h3>{entry.title}</h3>
+                      {entry.subtitle && <span className="entry-chinese">{entry.subtitle}</span>}
+                      {entry.note && <p>{entry.note}</p>}
+                      <span className="entry-footer"><i>{entry.tags.slice(0, 3).join(' / ')}</i><ChevronRight size={18} /></span>
+                    </button>
+                  </BorderGlow>
+                )
+              })}
             </div>
             </AnimatedContent>
           ) : (

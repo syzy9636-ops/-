@@ -1,11 +1,8 @@
 import React, { useState } from 'react'
 import { ArrowUpRight, BookOpen, Check, Copy, Film, FlaskConical, GitBranch, Info, SlidersHorizontal } from 'lucide-react'
 
-const assetBase = `${import.meta.env.BASE_URL}assets/`
-
-export default function AeEffectDetails({ entry, onImageOpen, onRelated }) {
+export default function AeEffectDetails({ entry, onRelated }) {
   const [copyStatus, setCopyStatus] = useState('')
-  const caseImage = entry.images[0]
   const copyName = async () => {
     try {
       await navigator.clipboard.writeText(entry.title)
@@ -22,15 +19,9 @@ export default function AeEffectDetails({ entry, onImageOpen, onRelated }) {
     </div>
     {copyStatus && <span role="status" className="material-copy-status">{copyStatus}</span>}
 
-    {caseImage && <section className="material-detail-section ae-effect-case">
-      <h3><Film size={17} />案例预览</h3>
-      {entry.caseNote && <p>{entry.caseNote}</p>}
-      <button className="detail-media-trigger" type="button" onClick={() => onImageOpen(`${assetBase}${caseImage}`, `${entry.title} 案例图 1`)} aria-label={entry.casePoster ? '播放案例动图' : '放大案例图 1'}>
-        <figure className="detail-media">
-          <img src={`${assetBase}${entry.casePoster || caseImage}`} alt={`${entry.title} 原有制作案例`} loading="lazy" decoding="async" />
-          <span className="detail-media-hint">{entry.casePoster ? '点击播放动图' : '点击查看大图'}</span>
-        </figure>
-      </button>
+    {entry.caseNote && <section className="material-detail-section">
+      <h3><Film size={17} />案例笔记</h3>
+      <p>{entry.caseNote}</p>
     </section>}
 
     {entry.details?.length > 0 && <section className="material-detail-section">
