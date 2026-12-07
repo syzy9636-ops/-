@@ -102,7 +102,7 @@ try {
   }
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.getByRole('navigation', { name: '知识库平台' }).getByRole('button', { name: /Blender 几何节点/ }).click()
-  assert.equal(await page.locator('.entry-card').count(), 16)
+  assert.equal(await page.locator('.entry-card').count(), allEntries.filter((entry) => entry.platform === 'blender-geometry').length)
   await page.locator('.entry-card').first().click()
   await page.getByRole('button', { name: '放大案例图 1', exact: true }).click()
   assert.equal(await page.locator('.lightbox-layer.is-open').count(), 1)

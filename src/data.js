@@ -13,7 +13,7 @@ export const platforms = [
   { id: 'ue', label: 'Unreal Engine', english: 'UE MATERIALS', short: 'UE', tone: 'teal' },
 ]
 
-const item = (title, note, tags = [], images = []) => ({ title, note, tags, images })
+const item = (title, note, tags = [], images = [], casePoster) => ({ title, note, tags, images, casePoster })
 
 export const categories = [
   {
@@ -117,6 +117,8 @@ export const categories = [
       item('ALStroke 2', '用于创建与控制图形描边。', ['描边', '线条']),
       item('QCA', '生成色彩分离与色差。', ['色差', '颜色']),
       item('ProductionCrate Plugins', '面向特效制作的插件合集。', ['合集', '特效']),
+      item('Sprayon', '把文字处理成油漆涂抹或飞溅的效果，适合做涂鸦标题和泼漆字效。', ['油漆', '文字', '飞溅'], ['knowledge/sprayon.gif'], 'knowledge/posters/sprayon.jpg'),
+      item('Flowr', '把画面转换成可生长、流动的渐变线条，支持 AE 摄像机，可用来制作空间光轨。', ['线条', '渐变', '摄像机'], ['knowledge/flowr.gif'], 'knowledge/posters/flowr.jpg'),
     ],
   },
   {
@@ -133,6 +135,8 @@ export const categories = [
       item('Furikake', '轻量级粒子工具，加载速度明显快于 Particular。', ['粒子', '轻量']),
       item('drAEw', '在 After Effects 中进行逐帧绘画。', ['逐帧', '绘画']),
       item('Fractal Noise 3D', '生成支持三维摄像机的云海与体积效果。', ['云层', '三维']),
+      item('SUMI', '制作水墨风格的笔迹和墨色纹理，可用于墨迹素材或标题笔触。', ['水墨', '笔触', '纹理'], ['knowledge/sumi.gif'], 'knowledge/posters/sumi.jpg'),
+      item('KO Foil', '模拟全息箔片的彩虹反光，可用于标识、贴纸和标题上的镭射箔质感。', ['全息', '镭射', '箔片'], ['knowledge/ko-foil.gif'], 'knowledge/posters/ko-foil.jpg'),
     ],
   },
   aeNativeCategory,
@@ -177,6 +181,8 @@ export const categories = [
       item('点乘', '两个法向平行时结果为 1，垂直时为 0，方向相反时为负值。', ['矢量', '夹角'], ['blender/13-dot-product-a.png', 'blender/13-dot-product-b.png']),
       item('距离', '计算两个矢量之间的距离。', ['矢量', '距离'], ['blender/14-distance.png']),
       item('缩放', '用一个浮点值缩放矢量 A；与矢量相乘的区别是第二个输入为单一数值。', ['矢量', '缩放'], ['blender/15-scale.png']),
+      item('矢量规格化', '把非零矢量变为同方向、长度为 1 的单位矢量。可先规格化位移方向，再用缩放控制距离。', ['矢量', 'Normalize'], ['blender/16-vector-normalize.png']),
+      item('矢量旋转', '围绕中心旋转输入矢量。需要绕自定义方向转动时，使用轴角模式，分别接入旋转轴和角度。', ['矢量', 'Vector Rotate'], ['blender/17-vector-rotate.png']),
     ],
   },
   {
@@ -189,6 +195,22 @@ export const categories = [
     source: blenderHome,
     entries: [
       item('规格化噪波', '规格化噪波输出 0 到 1，平均值为 0.5。减去矢量值 0.5 后，数值会以 0 为中心分布，让正负方向的位移保持平衡。', ['噪波', '规格化', '位移'], ['blender/09-vector-subtract.png']),
+    ],
+  },
+  {
+    id: 'blender-tools',
+    platform: 'blender-geometry',
+    label: '几何与实用工具',
+    english: 'GEOMETRY TOOLS',
+    short: 'TOOLS',
+    tone: 'teal',
+    source: blenderHome,
+    entries: [
+      item('模拟', '用模拟区保存上一帧的几何状态。每帧从模拟输入读取状态，处理后交给模拟输出，下一帧接着计算。', ['状态', 'Simulation'], ['blender/simulation-zone.png']),
+      item('光线投射', '从指定位置沿给定方向发射射线。把被检测的表面接到目标几何体，设定射线长度，再用命中状态筛出有效的命中位置。', ['射线', 'Raycast'], ['blender/raycast.png']),
+      item('设置位置', '通过选中项决定要移动哪些点。位置输入指定基础坐标，偏移量在此基础上叠加。例如偏移 (0, 0, 1) 会沿 Z 轴上移 1 个单位。', ['坐标', 'Set Position'], ['blender/set-position.png']),
+      item('预览器', '检查节点中间的几何与属性。在节点编辑器里按 Ctrl + Shift 并左击节点或插口，可接到当前预览器。Ctrl + 数字可分配快捷键，再用数字切换。', ['调试', 'Viewer'], ['blender/viewer.png']),
+      item('填充曲线', '以曲线为边界生成平面网格，填充面位于局部 Z 为 0 的平面。可选择三角面或多边形面，用于封闭轮廓或文字形状。', ['曲线', 'Fill Curve'], ['blender/fill-curve.png']),
     ],
   },
 ]

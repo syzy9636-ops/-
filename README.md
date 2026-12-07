@@ -1,6 +1,6 @@
 # 王恩涛｜视效知识库
 
-基于 React + Vite 的 AE、Blender 与 Unreal Engine 视效制作知识库。当前包含 765 条记录、37 个主分类（AE 371 条、Blender 几何节点 16 条、Blender 材质节点 112 条、UE 266 条），支持检索、平台与分类筛选、多图案例详情和原图放大，并附带 RGBA 通道和四方连续贴图工作台。Blender 几何节点与材质节点提供独立的平台入口、分类和搜索范围。
+基于 React + Vite 的 AE、Blender 与 Unreal Engine 视效制作知识库。当前包含 776 条记录、38 个主分类（AE 375 条、Blender 几何节点 23 条、Blender 材质节点 112 条、UE 266 条），支持检索、平台与分类筛选、多图案例详情和原图放大，并附带 RGBA 通道和四方连续贴图工作台。Blender 几何节点与材质节点提供独立的平台入口、分类和搜索范围。
 
 `public/assets/knowledge` 与 `public/assets/blender` 保存了从原始 Notion 页面整理的案例图，网站部署后不依赖 Notion 的临时图片地址。Blender 内容包含原有的几何节点笔记，以及 12 类、112 条着色器节点速查。着色器说明整理自 [Blender 官方手册](https://docs.blender.org/manual/en/5.1/render/shader_nodes/index.html)，原文及改写内容遵循 [CC BY-SA 4.0](https://docs.blender.org/manual/en/5.1/about/license.html)。
 

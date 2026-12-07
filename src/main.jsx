@@ -1564,7 +1564,7 @@ function App() {
           )}
           {filteredEntries.length > visibleCount && <div className="catalog-more"><span>已显示 {Math.min(visibleCount, filteredEntries.length)} / {filteredEntries.length} 条</span><button type="button" onClick={() => setVisibleCount((count) => count + 24)}>加载更多记录 <ChevronRight size={16} /></button></div>}
           {activePlatform === 'ue' && <p className="material-coverage">收录 {scopedEntries.filter((entry) => entry.kind === 'material-node').length} 条节点笔记和 {scopedEntries.filter((entry) => entry.kind === 'material-reference').length} 条 Epic 分类文档导读。节点可用英文名、中文名或制作关键词检索，每条记录均附官方来源。</p>}
-          {activePlatform === 'blender-geometry' && <p className="material-coverage">包含 16 条几何节点制作笔记、2 个分类，保留原始案例图与 Notion 来源。</p>}
+          {activePlatform === 'blender-geometry' && <p className="material-coverage">包含 {scopedEntries.length} 条几何节点制作笔记、{visibleCategories.length} 个分类，保留原始案例图与 Notion 来源。</p>}
           {activePlatform === 'blender-material' && <p className="material-coverage">包含 112 条材质节点速查、12 个分类。内容根据 Blender 官方手册整理，改写文字遵循 CC BY-SA 4.0；各条目附原文链接。</p>}
         </section>
         </>}
